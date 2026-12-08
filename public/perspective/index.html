@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch(e){}</script>
+  <title>Perspective: Six Numbers on Mars — Justin Bogner</title>
+  <meta name="description" content="Author&#x27;s plain-language opinion essay interpreting the verified Curiosity Sol 3556 measurements, kept explicitly separate from the technical reports.">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Perspective: Six Numbers on Mars — Justin Bogner">
+  <meta property="og:description" content="Author&#x27;s plain-language opinion essay interpreting the verified Curiosity Sol 3556 measurements, kept explicitly separate from the technical reports.">
+  <meta property="og:image" content="/img/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Perspective: Six Numbers on Mars — Justin Bogner">
+  <meta name="twitter:description" content="Author&#x27;s plain-language opinion essay interpreting the verified Curiosity Sol 3556 measurements, kept explicitly separate from the technical reports.">
+  <meta name="twitter:image" content="/img/og-card.png">
+  <link rel="stylesheet" href="/assets/site.fe603cca.css">
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Geometric Uniformity and Physics-Based Forward Modeling of a Curiosity Mastcam Object, Sol 3556",
+    "author": {
+      "@type": "Person",
+      "name": "Justin Bogner",
+      "affiliation": { "@type": "Organization", "name": "CambrianMinds" }
+    },
+    "datePublished": "2026-12-08",
+    "version": "1.0.1",
+    "sameAs": "https://doi.org/10.5281/zenodo.24950324",
+    "codeRepository": "https://github.com/CambrianMinds/curiosity-sol-3556-metrology",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/">
+        <span class="brand-kicker">CURIOSITY / SOL 3556</span>
+        <span class="brand-sub">Image Metrology</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/">Overview</a></li>
+          <li><a href="/findings/">Findings</a></li>
+          <li><a href="/explorer/">Explorer</a></li>
+          <li><a href="/limitations/">Limitations</a></li>
+          <li><a href="/method/">Method</a></li>
+          <li><a href="/data/">Data &amp; Cite</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <div class="callout-perspective" role="note" aria-label="Opinion notice">
+  <strong>Author's Perspective — Separate from the Technical Record</strong>
+  <p>
+    This page presents the author's personal opinion and plain-language interpretation of the Sol 3556 dataset.
+    The technical measurement reports (<a href="/findings/">Findings</a>, <a href="/limitations/">Limitations</a>,
+    and both downloadable PDFs) deliberately exclude origin hypotheses and stand strictly on the quantitative data.
+  </p>
+</div>
+
+<article class="essay">
+  <p class="kicker">Opinion Essay · Justin Bogner · December 2026</p>
+  <h1>Six Numbers on Mars: What the Sol 3556 Data Actually Leave Us With</h1>
+
+  <p>
+    When I wrote the technical reports on the object Curiosity photographed on Mars on Sol 3556, I kept my opinion
+    out of them. That was deliberate. If you measure an unusual object on another planet and tell people what you
+    think it is in paragraph one, nobody looks at your numbers. They just argue with your conclusion. So I stripped
+    the papers down to raw NASA calibration data, geometry, camera physics, and open-source code that anyone can run
+    and check for themselves.
+  </p>
+
+  <p>
+    Well, the code has been audited, the math has been checked backward and forward, and the measurements hold up.
+    So here is my opinion, in plain English, based strictly on what the data say.
+  </p>
+
+  <hr>
+
+  <p>
+    On August 7, 2022, NASA's Curiosity rover stopped on the slopes of Mount Sharp and took a routine set of Mastcam
+    photos. Sitting in the dirt about thirteen feet ahead of the camera was a small, bright object partially buried
+    in the soil—roughly half an inch wide and three-quarters of an inch long.
+  </p>
+
+  <p>
+    At a glance, people online thought it looked like a little hollow metal tube. Earlier this year, NASA brushed it
+    off as a "party hat-shaped" rock. Both reactions relied on eyeballing a picture. Nobody actually measured the
+    thing on the raw science data.
+  </p>
+
+  <p>So I did.</p>
+
+  <p>
+    If you want to describe a true cylinder sitting in space—like a machined pin, a bushing, or a dowel—it takes
+    <strong>six numbers</strong>: two to put it on the page, two for its width and viewing tilt, one for its length,
+    and one for the angle it points. That's it. Six numbers build the entire shape.
+  </p>
+
+  <p>
+    Natural rocks don't work like that. In a broken rock, a curved chip on the front end doesn't care what angle the
+    top ridge is running half an inch away, and neither of them dictates how the back end curves down in the dirt. To
+    trace three separate edges of a random rock accurately, you need dozens of numbers, because nature breaks and
+    erodes rocks locally, piece by piece.
+  </p>
+
+  <p>
+    On the Sol 3556 object, six numbers lock all three separated edges—85 sub-pixel measurements across the front,
+    the straight top edge, and the partially buried back end—into a single cylinder to within a tenth of a millimeter.
+    Even better: if you take the oval measured at the front end, freeze its exact size and angle, and slide it back
+    onto the far end, it predicts withheld points along that back curve to <strong>61 microns</strong>. That is
+    roughly the thickness of a human hair—about half of one percent of the object's width.
+  </p>
+
+  <p>
+    We didn't stop at tracing edges, either. We built a full 3D physics model using NASA's exact camera lens geometry,
+    the exact angle of the Martian sun that afternoon, soil burial, and optical blur, and we tested ten competing 3D
+    shapes directly against all <span data-fact="fm_n_px">3,828</span> valid calibrated pixels in the scene. Then we
+    projected those 3D models straight into two separate left-camera stereo photos with zero shape retuning, and
+    checked the object's cast shadow.
+  </p>
+
+  <p>
+    The 3D physics kept us honest in both directions. On one hand, it showed you don't even need a hollow hole in the
+    front to explain why the front face looks dark—at 108 degrees away from the sun, even a flat, solid end sits
+    naturally in its own shadow. It also showed why a simple flat-soil computer model can get fooled into fitting a
+    steep cone: if you don't let the dirt pile up locally along the lower side, the software cheats by tapering the
+    object's underside to match the diagonal dirt line. The catch is that shrinking the back end breaks two physical
+    things we can actually see—it degrades the far-arc curvature match and fits the cast shadow worse than a
+    constant-diameter cylinder. Whether the true part has zero taper or a tiny draft angle is inconsequential at this
+    resolution; either way, a smooth natural pebble shape fails outright across every metric, and three-band color
+    modeling shows the object isn't even the same color as the rusty Martian dirt burying it—it is about 19 percent
+    less red. It is a clean solid of revolution.
+  </p>
+
+  <hr>
+
+  <p>
+    Once you eliminate bad math, compression glitches, and optical illusions—and all three are off the table here—you
+    only have three ways to explain how an object like this gets into the dirt on Mars:
+  </p>
+
+  <ol>
+    <li>It's a weird natural rock whose formation we can't point to anywhere else.</li>
+    <li>It's human hardware from a Mars mission.</li>
+    <li>It's a manufactured object that didn't come from us.</li>
+  </ol>
+
+  <p>
+    People treat the first two as the "sensible" answers and the third as unthinkable. Look solely at what we actually
+    know, though, and the first two are much harder to explain than the third.
+  </p>
+
+  <p>
+    Start with rover debris. We have a very good understanding of Curiosity. Engineers know its parts, track its
+    hardware, and keep exhaustive logs. NASA didn't identify this as a rover part—they called it a rock. More
+    importantly, follow the basic physics of how it got there. According to NASA's own rover-localization archive,
+    Curiosity had <strong>never</strong> driven over that patch of ground before Sol 3556. The object was sitting
+    thirteen feet <em>ahead</em> of the rover on untouched terrain, kilometres upslope from the 2012 landing debris
+    field.
+  </p>
+
+  <p>
+    There is no mechanism on Curiosity identified in the sources I checked that shoots a half-inch part four meters
+    forward onto undisturbed dirt. And even if something had somehow popped loose and bounced out ahead of the wheels,
+    Mars has only 38 percent of Earth's gravity. Drop or toss a small part onto firm, cohesive Martian soil in low
+    gravity and it sits on top—it doesn't sink several millimeters into the ground. To bury itself on impact, it would
+    have to be fired into the regolith at extreme velocity, which would tear a fresh scar in the surrounding dust. The
+    soil right around this object is calm and undisturbed. Meanwhile, passive dust settling out of the Martian sky
+    adds up to about a third of a millimeter over Curiosity's entire ten-year mission. That object was already
+    embedded in the ground before Curiosity ever arrived.
+  </p>
+
+  <p>
+    Now try geology. We also have a very good understanding of geological processes, and Earth and Mars follow the
+    same basic rules of physics and chemistry. We have walked over, broken open, and surveyed millions upon millions
+    of rocks on Earth. We have no record of abiotic geology doing this.
+  </p>
+
+  <p>
+    In nature, crystals can give you dead-straight sides and flat ends, <em>but</em> they have flat polygon facets—not
+    smooth circular cross-sections, and polygon facets fail miserably against our front-end measurements. Mineral
+    concretions and sediment pipes can give you rough circles, <em>but</em> their walls wander and ripple with the
+    surrounding sand grains, and their broken ends are ragged. When you pick up a half-inch stone cylinder on Earth
+    with straight sides and a circular cross-section locked at ninety degrees to its axis, you are holding either a
+    biological fossil—like a crinoid stem—or something somebody made. Nature does not turn abiotic rock on a lathe to
+    six numbers.
+  </p>
+
+  <p>
+    Sometimes people counter that a really old object couldn't survive on Mars without getting sandblasted out of
+    shape by the wind. First, the Martian atmosphere is paper-thin—less than two percent as dense as Earth's. Most of
+    the time, Martian wind barely pushes harder than a light breeze. Second, even over millions of years, windblown
+    basalt grit only carves materials softer than basalt grit. That's how Mars strips away soft mudstone and exposes
+    things buried inside it. If an object is made of something hard—a refractory alloy, a carbide, a dense ceramic,
+    something simply not susceptible to basalt sand—the softer host rock erodes away around it and leaves the object
+    intact.
+  </p>
+
+  <hr>
+
+  <p>
+    Why do we twist ourselves into knots inventing phantom rover cannons or one-in-a-billion rocks with no earthly
+    cousin, just to avoid option three?
+  </p>
+
+  <p>
+    Because we confuse knowing a lot about rocks and rovers with knowing Mars's history. The truth is, we have a very
+    poor understanding of deep time. Mars has roughly the same dry land area as every continent on Earth put together,
+    and four billion years of history under its dust. Our rovers have crawled across a microscopic fraction of one
+    percent of it. Treating deep time on Mars—or our own deep-time neighborhood in the solar system—as a closed book
+    isn't caution. It's hubris.
+  </p>
+
+  <p>
+    Image measurements from thirteen feet away cannot tell us what alloy or ceramic or mineral this object is made of,
+    and they cannot tell us who made it or how long ago. I won't pretend otherwise. What the data <em>do</em> tell us
+    is that six numbers define a manufactured solid of revolution, this object meets them across three separated
+    boundaries and three separate camera frames, and neither Curiosity nor known geology has a good excuse for putting
+    it there.
+  </p>
+
+  <p>
+    We have hundreds of thousands of calibrated images sitting in the Mars archives right now. Instead of squinting at
+    JPEGs and trading comfortable dismissals, we now have a mathematical yardstick. It's time we started measuring what
+    else is lying out there in the dirt.
+  </p>
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-meta">
+        <p class="footer-title">Curiosity Sol 3556 Metrology Archive <span class="mono">v<span data-fact="version">1.0.1</span></span></p>
+        <p class="footer-note">
+          Research &amp; documentation by Justin Bogner / CambrianMinds (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>);
+          code <a href="https://opensource.org/licenses/MIT">MIT</a>.
+          Calibrated Mastcam imagery: NASA/JPL-Caltech/MSSS PDS.
+          DOI: <a href="https://doi.org/10.5281/zenodo.24950324" class="mono"><span data-fact="doi">10.5281/zenodo.24950324</span></a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <nav aria-label="Footer">
+          <ul class="footer-nav">
+            <li><a href="/findings/">Findings</a></li>
+            <li><a href="/explorer/">Explorer</a></li>
+            <li><a href="/limitations/">Limitations</a></li>
+            <li><a href="/method/">Method</a></li>
+            <li><a href="/data/">Data &amp; Cite</a></li>
+            <li><a href="/perspective/">Author's Perspective</a></li>
+            <li><a href="https://github.com/CambrianMinds/curiosity-sol-3556-metrology">GitHub Archive</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle">
+          <span class="theme-opt-dark">Switch to dark theme</span>
+          <span class="theme-opt-light">Switch to light theme</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.35a09d93.js" defer></script>
+  
+</body>
+</html>

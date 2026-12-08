@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch(e){}</script>
+  <title>Findings — Curiosity Sol 3556 Metrology</title>
+  <meta name="description" content="Complete sub-pixel boundary measurements, competing-shape falsification, out-of-sample predictions, 3D radiance modeling, RGB spectroscopy, and stereo checks.">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Findings — Curiosity Sol 3556 Metrology">
+  <meta property="og:description" content="Complete sub-pixel boundary measurements, competing-shape falsification, out-of-sample predictions, 3D radiance modeling, RGB spectroscopy, and stereo checks.">
+  <meta property="og:image" content="/img/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Findings — Curiosity Sol 3556 Metrology">
+  <meta name="twitter:description" content="Complete sub-pixel boundary measurements, competing-shape falsification, out-of-sample predictions, 3D radiance modeling, RGB spectroscopy, and stereo checks.">
+  <meta name="twitter:image" content="/img/og-card.png">
+  <link rel="stylesheet" href="/assets/site.fe603cca.css">
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Geometric Uniformity and Physics-Based Forward Modeling of a Curiosity Mastcam Object, Sol 3556",
+    "author": {
+      "@type": "Person",
+      "name": "Justin Bogner",
+      "affiliation": { "@type": "Organization", "name": "CambrianMinds" }
+    },
+    "datePublished": "2026-12-08",
+    "version": "1.0.1",
+    "sameAs": "https://doi.org/10.5281/zenodo.24950324",
+    "codeRepository": "https://github.com/CambrianMinds/curiosity-sol-3556-metrology",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/">
+        <span class="brand-kicker">CURIOSITY / SOL 3556</span>
+        <span class="brand-sub">Image Metrology</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/">Overview</a></li>
+          <li><a href="/findings/" aria-current="page">Findings</a></li>
+          <li><a href="/explorer/">Explorer</a></li>
+          <li><a href="/limitations/">Limitations</a></li>
+          <li><a href="/method/">Method</a></li>
+          <li><a href="/data/">Data &amp; Cite</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <p class="kicker">Quantitative Measurement Record · v<span data-fact="version">1.0.1</span></p>
+<h1>Findings: Image Metrology &amp; 3D Forward Modeling</h1>
+<p class="lead">
+  All measurements below are computed directly from NASA/JPL-Caltech/MSSS calibrated PDS Mastcam RDR product
+  <code>3556MR1025170721700585C00_DRXX</code> (acquired 7 August 2022, Sol 3556) and corroborated in two
+  independent Mastcam-34 left-camera stereo frames.
+</p>
+
+<h2>1. Observation, Scale &amp; Boundary Geometry</h2>
+<p>
+  At the nominal focus distance of <strong><span data-fact="range_m">3.957</span> m</strong> (corroborated by two
+  Mastcam-34 stereo frames at <strong><span data-fact="stereo_range_1_m">3.970</span> m</strong> and
+  <strong><span data-fact="stereo_range_2_m">3.950</span> m</strong>, and Mastcam-100's 74 µrad/px angular scale),
+  one native pixel equals <strong><span data-fact="scale_mm_px">0.293</span> mm</strong> (local CAHVOR ray scale 0.294 mm/px).
+  Over a projected span of <strong><span data-fact="dorsal_span_mm">10.66</span> mm</strong>, the upper longitudinal boundary
+  (C, 26 stations) deviates from a straight line by <strong><span data-fact="dorsal_rms_px">0.242</span> px
+  (<span data-fact="dorsal_rms_mm">0.071</span> mm)</strong> RMS at <strong><span data-fact="dorsal_theta_deg">28.89</span>°</strong>,
+  invariant across individual R/G/B bands, CAHV-linearized <code>DRLX</code>, and <code>erf</code> vs. gradient-peak edge detectors.
+</p>
+
+<figure class="paper-figure">
+  <img src="/img/fig-object-map.webp" width="1086" height="420" loading="lazy" alt="Archived native-pixel crop (left) alongside the 111 measured boundary stations A, B, C, and D plotted in native DRXX coordinates (right).">
+  <figcaption>
+    <strong>Figure 1 (Primary Report).</strong> Archived display crop (left) and measured boundary families (right):
+    A (near arc, 35 stations), B (far arc, 24 stations), C (upper longitudinal boundary, 26 stations), and D (lower
+    brightness/soil transition, 26 stations, excluded from the cylinder model).
+  </figcaption>
+</figure>
+
+<h3>Competing-Shape Falsification on the Near Arc (A)</h3>
+<p>
+  Locking an ellipse's minor axis to the independently measured upper-edge angle (<span data-fact="dorsal_theta_deg">28.89</span>°)
+  fits all 35 sunlit near-arc stations to <strong><span data-fact="near_rms_px">0.162</span> px (<span data-fact="near_rms_mm">0.047</span> mm)</strong>
+  RMS with projected diameters of <strong><span data-fact="near_major_mm">11.73</span> × <span data-fact="near_minor_mm">9.87</span> mm</strong>
+  (<code>b/a = <span data-fact="near_b_over_a">0.8411</span></code>). Polygonal rock facets, circles, and parabolas are
+  decisively rejected on the identical 35 coordinates.
+</p>
+<div tabindex="0" role="region" aria-labelledby="tbl-conic-caption" class="table-wrapper">
+  <table>
+    <caption id="tbl-conic-caption">Competing-shape fits to the 35 sunlit near-arc stations (A)</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col" class="num">k</th><th scope="col" class="num">RMS (px)</th><th scope="col" class="num">Max (px)</th><th scope="col" class="num">χ²_red</th><th scope="col" class="num">ΔAIC</th></tr></thead>
+    <tbody>
+      <tr class="row-highlight"><th scope="row">Ellipse (axis locked to dorsal 28.89°)</th><td data-label="k" class="num">4</td><td data-label="RMS (px)" class="num">0.1618</td><td data-label="Max (px)" class="num">0.5147</td><td data-label="χ²_red" class="num">1.19</td><td data-label="ΔAIC" class="num">0.0</td></tr>
+      <tr><th scope="row">Ellipse (free orientation, 32.70°)</th><td data-label="k" class="num">5</td><td data-label="RMS (px)" class="num">0.1639</td><td data-label="Max (px)" class="num">0.5037</td><td data-label="χ²_red" class="num">1.24</td><td data-label="ΔAIC" class="num">+2.4</td></tr>
+      <tr><th scope="row">Circle</th><td data-label="k" class="num">3</td><td data-label="RMS (px)" class="num">0.4551</td><td data-label="Max (px)" class="num">1.1600</td><td data-label="χ²_red" class="num">11.18</td><td data-label="ΔAIC" class="num">+319.1</td></tr>
+      <tr><th scope="row">Parabola</th><td data-label="k" class="num">4</td><td data-label="RMS (px)" class="num">0.5931</td><td data-label="Max (px)" class="num">1.2641</td><td data-label="χ²_red" class="num">19.25</td><td data-label="ΔAIC" class="num">+560.0</td></tr>
+      <tr><th scope="row">3-segment polygonal facets</th><td data-label="k" class="num">6</td><td data-label="RMS (px)" class="num">0.6256</td><td data-label="Max (px)" class="num">1.3628</td><td data-label="χ²_red" class="num">22.76</td><td data-label="ΔAIC" class="num">+627.1</td></tr>
+      <tr><th scope="row">2-segment polygonal facets</th><td data-label="k" class="num">4</td><td data-label="RMS (px)" class="num">1.4138</td><td data-label="Max (px)" class="num">2.6793</td><td data-label="χ²_red" class="num">115.02</td><td data-label="ΔAIC" class="num">+3,529.0</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Six-Parameter Joint Cylinder Model (M1) &amp; Out-of-Sample Prediction</h3>
+<p>
+  A strict six-parameter cylindrical projection—requiring equal ellipses at both ends, a shared axis, and a common
+  upper tangent—fits all <strong><span data-fact="joint_n">85</span> stations (A + B + C)</strong> simultaneously to
+  <strong><span data-fact="joint_rms_px">0.379</span> px (<span data-fact="joint_rms_mm">0.111</span> mm)</strong> RMS at
+  <strong><span data-fact="joint_theta_deg">30.32</span>°</strong>. Holding the near ellipse's exact size and angle fixed
+  and fitting only its (x, y) translation to 6 evenly spaced far-arc anchors predicts the 18 withheld far-arc stations
+  to <strong><span data-fact="six_anchor_rms_px">0.2084</span> px (<span data-fact="six_anchor_rms_mm">0.061</span> mm,
+  <span data-fact="six_anchor_pct_diam">0.52</span>% of diameter)</strong> RMS (max <span data-fact="six_anchor_max_mm">0.115</span> mm).
+  A stricter 5-fold spatially guarded block holdout (excluding 2 buffer stations on each side of every test block)
+  predicts all 24 far-arc stations out-of-sample to <strong><span data-fact="guarded_rear_rms_px">0.2429</span> px
+  (<span data-fact="guarded_rear_rms_mm">0.071</span> mm, <span data-fact="guarded_rear_pct_diam">0.61</span>% of diameter)</strong> RMS.
+</p>
+
+<figure class="paper-figure">
+  <img src="/img/fig-joint.webp" width="1014" height="404" loading="lazy" alt="Six-parameter joint cylindrical model showing equal dashed near and far ellipses, common upper tangent line, and shared centre-to-centre axis overlaid on stations A, B, and C.">
+  <figcaption>
+    <strong>Figure 2 (Primary Report).</strong> Strict 6-parameter joint cylindrical fit across all 85 stations (A, B, and C).
+  </figcaption>
+</figure>
+
+<div tabindex="0" role="region" aria-labelledby="tbl-pred-caption" class="table-wrapper">
+  <table>
+    <caption id="tbl-pred-caption">Pre-specified out-of-sample predictive validation protocols</caption>
+    <thead><tr><th scope="col">Prediction test</th><th scope="col" class="num">Scored points</th><th scope="col" class="num">RMS (px)</th><th scope="col" class="num">RMS (mm)</th></tr></thead>
+    <tbody>
+      <tr class="row-highlight"><th scope="row">Far arc, six positioning anchors</th><td data-label="Scored points" class="num">18</td><td data-label="RMS (px)" class="num"><span data-fact="six_anchor_rms_px">0.2084</span></td><td data-label="RMS (mm)" class="num"><span data-fact="six_anchor_rms_mm">0.061</span></td></tr>
+      <tr><th scope="row">Far arc, 5-fold guarded blocks</th><td data-label="Scored points" class="num">24</td><td data-label="RMS (px)" class="num"><span data-fact="guarded_rear_rms_px">0.2429</span></td><td data-label="RMS (mm)" class="num"><span data-fact="guarded_rear_rms_mm">0.071</span></td></tr>
+      <tr><th scope="row">All three boundaries, 5-fold guarded blocks</th><td data-label="Scored points" class="num">85</td><td data-label="RMS (px)" class="num"><span data-fact="guarded_joint_rms_px">0.7233</span></td><td data-label="RMS (mm)" class="num"><span data-fact="guarded_joint_rms_mm">0.212</span></td></tr>
+      <tr><th scope="row">Entire upper boundary withheld</th><td data-label="Scored points" class="num">26</td><td data-label="RMS (px)" class="num"><span data-fact="dorsal_withheld_rms_px">1.9092</span></td><td data-label="RMS (mm)" class="num"><span data-fact="dorsal_withheld_rms_mm">0.559</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<figure class="paper-figure">
+  <img src="/img/fig-transfer.webp" width="1086" height="373" loading="lazy" alt="Far-arc prediction using the frozen near ellipse positioned by six anchor stations (left) and signed orthogonal residuals for all 18 withheld far-arc stations (right).">
+  <figcaption>
+    <strong>Figure 3 (Primary Report).</strong> Out-of-sample 6-anchor far-arc curvature transfer (left) and signed deviations
+    across the 18 withheld stations (right). Note that the weakest cross-feature stress test—withholding the entire upper
+    boundary C—is reported openly in the table above (<span data-fact="dorsal_withheld_rms_px">1.9092</span> px RMS).
+  </figcaption>
+</figure>
+
+<h2>2. Physics-Based 3D Photometric Forward Modeling</h2>
+<p>
+  Using exact Gennery CAHVOR rays, the Sol 3556 solar vector, analytic secondary shadow rays, Martian reflectance laws,
+  regolith burial, and Mastcam-100 PSF convolution, ten competing 3D scene models were fitted directly to all
+  <strong><span data-fact="fm_n_px">3,828</span> valid all-band DRXX pixels</strong> (excluding 7 deterministic background
+  pebble circles and 4 PDS <code>DN = 0</code> pixels). Rotational solids with dusty Lommel–Seeliger reflectance
+  reproduce the radiance field to <strong><span data-fact="fm_rms_range">0.0107–0.0127</span> W m⁻² sr⁻¹ nm⁻¹</strong>
+  (<code>χ²_red = <span data-fact="fm_chi2_range">1.91–2.67</span></code>) and reject a smooth triaxial ellipsoid control by
+  <strong>ΔAIC = <span data-fact="fm_ellipsoid_daic">+13,783</span></strong> (PSF-correlation-adjusted
+  <strong>ΔAIC_eff = <span data-fact="fm_ellipsoid_daic_eff">+3,221</span></strong> at <code>N_eff = <span data-fact="fm_n_eff">895.8</span></code>).
+</p>
+
+<div tabindex="0" role="region" aria-labelledby="tbl-fm-caption" class="table-wrapper">
+  <table>
+    <caption id="tbl-fm-caption">10-model 3D forward radiance fits across 3,828 valid all-band DRXX pixels</caption>
+    <thead><tr><th scope="col">Forward model</th><th scope="col" class="num">k</th><th scope="col" class="num">RMS</th><th scope="col" class="num">χ²_red</th><th scope="col" class="num">ΔAIC</th><th scope="col" class="num">ΔAIC_eff</th><th scope="col">Geometry (R_near → R_far, L)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>perp_frustum_berm_lommel</code></th><td data-label="k" class="num">18</td><td data-label="RMS" class="num">0.01073</td><td data-label="χ²_red" class="num">1.91</td><td data-label="ΔAIC" class="num">0</td><td data-label="ΔAIC_eff" class="num">0</td><td data-label="Geometry (R_near → R_far, L)">6.03 → 2.64 mm, L = 20.6 mm</td></tr>
+      <tr><th scope="row"><code>perp_frustum_flat_lommel</code></th><td data-label="k" class="num">15</td><td data-label="RMS" class="num">0.01136</td><td data-label="χ²_red" class="num">2.14</td><td data-label="ΔAIC" class="num">+879</td><td data-label="ΔAIC_eff" class="num">+201</td><td data-label="Geometry (R_near → R_far, L)">5.99 → 2.48 mm, L = 22.8 mm</td></tr>
+      <tr><th scope="row"><code>oblique_cylinder_flat_lommel</code></th><td data-label="k" class="num">18</td><td data-label="RMS" class="num">0.01216</td><td data-label="χ²_red" class="num">2.45</td><td data-label="ΔAIC" class="num">+2,064</td><td data-label="ΔAIC_eff" class="num">+483</td><td data-label="Geometry (R_near → R_far, L)">6.23 → 6.23 mm, L = 22.5 mm</td></tr>
+      <tr><th scope="row"><code>perp_cylinder_berm_lommel</code></th><td data-label="k" class="num">17</td><td data-label="RMS" class="num">0.01244</td><td data-label="χ²_red" class="num">2.57</td><td data-label="ΔAIC" class="num">+2,503</td><td data-label="ΔAIC_eff" class="num">+584</td><td data-label="Geometry (R_near → R_far, L)">6.12 → 6.12 mm, L = 20.9 mm</td></tr>
+      <tr><th scope="row"><code>perp_cylinder_flat_lommel</code></th><td data-label="k" class="num">14</td><td data-label="RMS" class="num">0.01260</td><td data-label="χ²_red" class="num">2.63</td><td data-label="ΔAIC" class="num">+2,746</td><td data-label="ΔAIC_eff" class="num">+637</td><td data-label="Geometry (R_near → R_far, L)">6.01 → 6.01 mm, L = 19.4 mm</td></tr>
+      <tr><th scope="row"><code>perp_cylinder_flat_oren</code></th><td data-label="k" class="num">14</td><td data-label="RMS" class="num">0.01262</td><td data-label="χ²_red" class="num">2.64</td><td data-label="ΔAIC" class="num">+2,785</td><td data-label="ΔAIC_eff" class="num">+646</td><td data-label="Geometry (R_near → R_far, L)">6.15 → 6.15 mm, L = 18.7 mm</td></tr>
+      <tr><th scope="row"><code>hollow_cylinder_flat_lommel</code></th><td data-label="k" class="num">16</td><td data-label="RMS" class="num">0.01263</td><td data-label="χ²_red" class="num">2.65</td><td data-label="ΔAIC" class="num">+2,805</td><td data-label="ΔAIC_eff" class="num">+653</td><td data-label="Geometry (R_near → R_far, L)">5.94 → 5.94 mm, L = 19.7 mm</td></tr>
+      <tr><th scope="row"><code>perp_cylinder_flat_lambert</code></th><td data-label="k" class="num">13</td><td data-label="RMS" class="num">0.01269</td><td data-label="χ²_red" class="num">2.67</td><td data-label="ΔAIC" class="num">+2,884</td><td data-label="ΔAIC_eff" class="num">+667</td><td data-label="Geometry (R_near → R_far, L)">6.16 → 6.16 mm, L = 19.1 mm</td></tr>
+      <tr><th scope="row"><code>perp_cylinder_flat_spec</code></th><td data-label="k" class="num">15</td><td data-label="RMS" class="num">0.01269</td><td data-label="χ²_red" class="num">2.67</td><td data-label="ΔAIC" class="num">+2,895</td><td data-label="ΔAIC_eff" class="num">+673</td><td data-label="Geometry (R_near → R_far, L)">6.12 → 6.12 mm, L = 18.9 mm</td></tr>
+      <tr><th scope="row"><code>ellipsoid_flat_lommel</code></th><td data-label="k" class="num">15</td><td data-label="RMS" class="num">0.01826</td><td data-label="χ²_red" class="num">5.52</td><td data-label="ΔAIC" class="num">+13,783</td><td data-label="ΔAIC_eff" class="num">+3,221</td><td data-label="Geometry (R_near → R_far, L)">7.78 → 7.78 mm, L = 20.1 mm</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<figure class="paper-figure">
+  <img src="/img/fig-model-selection.webp" width="1101" height="507" loading="lazy" alt="Horizontal bar charts comparing pixel radiance RMS against the 0.00778 background soil noise floor and Delta AIC ranking across all ten 3D forward models.">
+  <figcaption>
+    <strong>Figure 4 (Forward-Model Report).</strong> DRXX radiance RMS relative to the measured background soil noise floor
+    (left) and ΔAIC ranking (right) across all ten 3D models.
+  </figcaption>
+</figure>
+
+<figure class="paper-figure">
+  <img src="/img/fig-radiance-comparison.webp" width="901" height="1115" loading="lazy" alt="Six-row comparison of observed calibrated DRXX radiance, 6x6 supersampled PSF-convolved 3D forward renders, and signed radiance residuals inside the 3,828-pixel ROI contour.">
+  <figcaption>
+    <strong>Figure 5 (Forward-Model Report).</strong> Observed DRXX radiance (left), 6×6 supersampled forward renders (centre),
+    and signed residuals inside the <span data-fact="fm_n_px">3,828</span>-pixel ROI contour (right) for six representative models.
+  </figcaption>
+</figure>
+
+<h3>Closed-Loop Boundary Re-Extraction (Cylinder vs. Frustum Trade-Off)</h3>
+<p>
+  Running threshold-free boundary extractors identically on the observed crop and synthetic renders clarifies why
+  flat-soil frustums achieve lower raw pixel RMS while constant-diameter cylinders better match far-arc curvature
+  (<strong><span data-fact="cl_cyl_b_rms">0.077</span> px</strong> vs. <strong><span data-fact="cl_fru_flat_b_rms">0.486</span>–<span data-fact="cl_fru_berm_b_rms">0.505</span> px</strong>
+  for frustums and <strong><span data-fact="cl_ell_b_rms">1.163</span> px</strong> for the ellipsoid) and the empirically
+  registered 85 DN cast shadow (0.63–0.79 px vs. 0.87–0.91 px).
+</p>
+<div tabindex="0" role="region" aria-labelledby="tbl-cl-caption" class="table-wrapper">
+  <table>
+    <caption id="tbl-cl-caption">Closed-loop threshold-free boundary re-extraction on observed and synthetic renders</caption>
+    <thead><tr><th scope="col">Image / render</th><th scope="col" class="num">C (°)</th><th scope="col" class="num">D (°)</th><th scope="col" class="num">Near b/a</th><th scope="col" class="num">A RMS</th><th scope="col" class="num">B 6-anc.</th><th scope="col" class="num">c2c (°)</th><th scope="col" class="num">Shift (px)</th></tr></thead>
+    <tbody>
+      <tr class="row-highlight"><th scope="row"><strong>Observed DRXX</strong></th><td data-label="C (°)" class="num">28.80°</td><td data-label="D (°)" class="num">63.91°</td><td data-label="Near b/a" class="num">0.8407</td><td data-label="A RMS" class="num">0.156</td><td data-label="B 6-anc." class="num">0.292</td><td data-label="c2c (°)" class="num">34.51°</td><td data-label="Shift (px)" class="num">-3.91</td></tr>
+      <tr><th scope="row"><code>perp_cylinder_flat_lommel</code></th><td data-label="C (°)" class="num">27.62°</td><td data-label="D (°)" class="num">64.44°</td><td data-label="Near b/a" class="num">0.7177</td><td data-label="A RMS" class="num">0.691</td><td data-label="B 6-anc." class="num">0.077</td><td data-label="c2c (°)" class="num">32.23°</td><td data-label="Shift (px)" class="num">-3.13</td></tr>
+      <tr><th scope="row"><code>perp_cylinder_flat_lambert</code></th><td data-label="C (°)" class="num">28.49°</td><td data-label="D (°)" class="num">64.00°</td><td data-label="Near b/a" class="num">0.6937</td><td data-label="A RMS" class="num">0.836</td><td data-label="B 6-anc." class="num">0.139</td><td data-label="c2c (°)" class="num">34.02°</td><td data-label="Shift (px)" class="num">-3.73</td></tr>
+      <tr><th scope="row"><code>hollow_cylinder_flat_lommel</code></th><td data-label="C (°)" class="num">27.85°</td><td data-label="D (°)" class="num">64.41°</td><td data-label="Near b/a" class="num">0.7187</td><td data-label="A RMS" class="num">0.706</td><td data-label="B 6-anc." class="num">0.083</td><td data-label="c2c (°)" class="num">32.43°</td><td data-label="Shift (px)" class="num">-3.11</td></tr>
+      <tr><th scope="row"><code>perp_frustum_flat_lommel</code></th><td data-label="C (°)" class="num">28.32°</td><td data-label="D (°)" class="num">64.15°</td><td data-label="Near b/a" class="num">0.8672</td><td data-label="A RMS" class="num">0.183</td><td data-label="B 6-anc." class="num">0.486</td><td data-label="c2c (°)" class="num">35.04°</td><td data-label="Shift (px)" class="num">-4.57</td></tr>
+      <tr><th scope="row"><code>perp_frustum_berm_lommel</code></th><td data-label="C (°)" class="num">28.35°</td><td data-label="D (°)" class="num">64.29°</td><td data-label="Near b/a" class="num">0.7822</td><td data-label="A RMS" class="num">0.373</td><td data-label="B 6-anc." class="num">0.505</td><td data-label="c2c (°)" class="num">33.58°</td><td data-label="Shift (px)" class="num">-3.70</td></tr>
+      <tr><th scope="row"><code>oblique_cylinder_flat_lommel</code></th><td data-label="C (°)" class="num">28.74°</td><td data-label="D (°)" class="num">63.76°</td><td data-label="Near b/a" class="num">0.6949</td><td data-label="A RMS" class="num">0.736</td><td data-label="B 6-anc." class="num">0.478</td><td data-label="c2c (°)" class="num">38.08°</td><td data-label="Shift (px)" class="num">-6.04</td></tr>
+      <tr><th scope="row"><code>ellipsoid_flat_lommel</code></th><td data-label="C (°)" class="num">16.40°</td><td data-label="D (°)" class="num">71.98°</td><td data-label="Near b/a" class="num">0.6437</td><td data-label="A RMS" class="num">2.374</td><td data-label="B 6-anc." class="num">1.163</td><td data-label="c2c (°)" class="num">25.58°</td><td data-label="Shift (px)" class="num">-7.03</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>3. Joint 3-Band RGB Spectroscopy &amp; Stereo Verification</h2>
+<p>
+  Jointly fitting calibrated Red (640 nm), Green (554 nm), and Blue (495 nm) bands across
+  <strong><span data-fact="rgb_n_total">11,484</span> valid pixel-band values</strong> rejects a shared object/soil color
+  model across every tested 3D geometry by <strong>ΔAIC = <span data-fact="rgb_daic_range">+1,243–1,684</span></strong>
+  (Bayer+PSF-adjusted <strong>ΔAIC_eff = <span data-fact="rgb_daic_eff_range">+93–128</span></strong>). While calibrated
+  radiance ratios are <code>R/B = <span data-fact="rgb_obj_rb_range">2.29–2.38</span></code> (object) vs.
+  <code><span data-fact="rgb_soil_rb_range">2.79–2.94</span></code> (soil), solar flux cancels in the relative reflectance ratio
+  <code>Obj/Soil ≈ [0.864, 1.000, 1.068]</code> (~19% less red than surrounding ferric regolith).
+</p>
+<div tabindex="0" role="region" aria-labelledby="tbl-rgb-caption" class="table-wrapper">
+  <table>
+    <caption id="tbl-rgb-caption">Joint 3-band RGB spectral reflectance fits (11,484 valid pixel-band values)</caption>
+    <thead><tr><th scope="col">3D geometry</th><th scope="col" class="num">χ²_red (H₁)</th><th scope="col" class="num">ΔAIC</th><th scope="col" class="num">ΔAIC_eff</th><th scope="col" class="num">Obj R/B</th><th scope="col" class="num">Soil R/B</th><th scope="col">Obj/Soil (R, G, B; G=1)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>perp_frustum_berm_lommel</code></th><td data-label="χ²_red (H₁)" class="num">3.32</td><td data-label="ΔAIC" class="num">+1,243.3</td><td data-label="ΔAIC_eff" class="num">+93.3</td><td data-label="Obj R/B" class="num">2.381</td><td data-label="Soil R/B" class="num">2.941</td><td data-label="Obj/Soil (R, G, B; G=1)"><code>[0.864, 1.000, 1.067]</code></td></tr>
+      <tr><th scope="row"><code>perp_frustum_flat_lommel</code></th><td data-label="χ²_red (H₁)" class="num">3.65</td><td data-label="ΔAIC" class="num">+1,379.1</td><td data-label="ΔAIC_eff" class="num">+103.9</td><td data-label="Obj R/B" class="num">2.333</td><td data-label="Soil R/B" class="num">2.883</td><td data-label="Obj/Soil (R, G, B; G=1)"><code>[0.864, 1.000, 1.068]</code></td></tr>
+      <tr><th scope="row"><code>oblique_cylinder_flat_lommel</code></th><td data-label="χ²_red (H₁)" class="num">4.20</td><td data-label="ΔAIC" class="num">+1,684.1</td><td data-label="ΔAIC_eff" class="num">+127.7</td><td data-label="Obj R/B" class="num">2.296</td><td data-label="Soil R/B" class="num">2.837</td><td data-label="Obj/Soil (R, G, B; G=1)"><code>[0.865, 1.000, 1.069]</code></td></tr>
+      <tr><th scope="row"><code>perp_cylinder_berm_lommel</code></th><td data-label="χ²_red (H₁)" class="num">4.42</td><td data-label="ΔAIC" class="num">+1,341.5</td><td data-label="ΔAIC_eff" class="num">+100.9</td><td data-label="Obj R/B" class="num">2.341</td><td data-label="Soil R/B" class="num">2.861</td><td data-label="Obj/Soil (R, G, B; G=1)"><code>[0.870, 1.000, 1.064]</code></td></tr>
+      <tr><th scope="row"><code>perp_cylinder_flat_lommel</code></th><td data-label="χ²_red (H₁)" class="num">4.48</td><td data-label="ΔAIC" class="num">+1,370.1</td><td data-label="ΔAIC_eff" class="num">+103.2</td><td data-label="Obj R/B" class="num">2.291</td><td data-label="Soil R/B" class="num">2.792</td><td data-label="Obj/Soil (R, G, B; G=1)"><code>[0.871, 1.000, 1.062]</code></td></tr>
+      <tr><th scope="row"><code>ellipsoid_flat_lommel</code></th><td data-label="χ²_red (H₁)" class="num">9.28</td><td data-label="ΔAIC" class="num">+1,693.0</td><td data-label="ΔAIC_eff" class="num">+128.4</td><td data-label="Obj R/B" class="num">2.263</td><td data-label="Soil R/B" class="num">2.792</td><td data-label="Obj/Soil (R, G, B; G=1)"><code>[0.869, 1.000, 1.073]</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<figure class="paper-figure">
+  <img src="/img/fig-rgb-spectral.webp" width="1101" height="658" loading="lazy" alt="Joint three-band DRXX RGB renders, normalized object versus Martian regolith spectra, per-band signed residuals, and recovered Martian skylight chromaticity.">
+  <figcaption>
+    <strong>Figure 6 (Forward-Model Report).</strong> Three-band DRXX RGB renders, relative radiance-factor spectra,
+    per-band signed residuals, and blindly recovered red-dominated Martian skylight chromaticity.
+  </figcaption>
+</figure>
+
+<p>
+  Projecting the right-camera 3D models directly into both independent Mastcam-34 left-camera stereo frames with zero
+  shape or radiance-factor refitting yields boresight-aligned pixel correlations of
+  <strong>r = <span data-fact="stereo_r_range">0.822–0.842</span></strong> across all four rotational solids—all converging on
+  the identical sub-pixel M100-to-M34 boresight offset—compared to <strong>r = <span data-fact="stereo_ell_r_range">0.718–0.733</span></strong>
+  for the ellipsoid control.
+</p>
+<div tabindex="0" role="region" aria-labelledby="tbl-stereo-caption" class="table-wrapper">
+  <table>
+    <caption id="tbl-stereo-caption">Zero-shape-refit Mastcam-34 left-camera stereo projections (boresight-aligned)</caption>
+    <thead><tr><th scope="col">Right-camera model</th><th scope="col" class="num">F1 r</th><th scope="col" class="num">F1 RMS</th><th scope="col" class="num">F2 r</th><th scope="col" class="num">F2 RMS</th><th scope="col">F1 shift (px)</th><th scope="col">F2 shift (px)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>perp_frustum_flat_lommel</code></th><td data-label="F1 r" class="num">0.836</td><td data-label="F1 RMS" class="num">0.01726</td><td data-label="F2 r" class="num">0.842</td><td data-label="F2 RMS" class="num">0.01444</td><td data-label="F1 shift (px)"><code>(-0.75, +2.25)</code></td><td data-label="F2 shift (px)"><code>(+0.50, +2.50)</code></td></tr>
+      <tr><th scope="row"><code>oblique_cylinder_flat_lommel</code></th><td data-label="F1 r" class="num">0.828</td><td data-label="F1 RMS" class="num">0.01722</td><td data-label="F2 r" class="num">0.836</td><td data-label="F2 RMS" class="num">0.01448</td><td data-label="F1 shift (px)"><code>(-0.75, +2.25)</code></td><td data-label="F2 shift (px)"><code>(+0.50, +2.50)</code></td></tr>
+      <tr><th scope="row"><code>perp_frustum_berm_lommel</code></th><td data-label="F1 r" class="num">0.825</td><td data-label="F1 RMS" class="num">0.01841</td><td data-label="F2 r" class="num">0.833</td><td data-label="F2 RMS" class="num">0.01514</td><td data-label="F1 shift (px)"><code>(-0.75, +2.25)</code></td><td data-label="F2 shift (px)"><code>(+0.50, +2.50)</code></td></tr>
+      <tr><th scope="row"><code>perp_cylinder_flat_lommel</code></th><td data-label="F1 r" class="num">0.822</td><td data-label="F1 RMS" class="num">0.01745</td><td data-label="F2 r" class="num">0.829</td><td data-label="F2 RMS" class="num">0.01471</td><td data-label="F1 shift (px)"><code>(-0.75, +2.25)</code></td><td data-label="F2 shift (px)"><code>(+0.50, +2.50)</code></td></tr>
+      <tr><th scope="row"><code>ellipsoid_flat_lommel</code></th><td data-label="F1 r" class="num">0.720</td><td data-label="F1 RMS" class="num">0.01913</td><td data-label="F2 r" class="num">0.733</td><td data-label="F2 RMS" class="num">0.01693</td><td data-label="F1 shift (px)"><code>(-0.50, +2.25)</code></td><td data-label="F2 shift (px)"><code>(+0.75, +2.50)</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<figure class="paper-figure">
+  <img src="/img/fig-stereo-projection.webp" width="1101" height="579" loading="lazy" alt="Boresight-aligned zero-shape-refit forward projections of right-camera 3D models into both Mastcam-34 left-camera stereo frames.">
+  <figcaption>
+    <strong>Figure 7 (Forward-Model Report).</strong> Boresight-aligned forward projections into Mastcam-34 frames
+    <code>3556ML1025170721006376C00</code> (top) and <code>3556ML1025170731006377C00</code> (bottom).
+  </figcaption>
+</figure>
+
+<div class="callout">
+  <p>
+    <strong>Next steps:</strong> Read the explicit <a href="/limitations/">Limitations &amp; Epistemic Scope</a>,
+    inspect the stations yourself in the <a href="/explorer/">Interactive Explorer</a>, or read the author's separate,
+    non-technical opinion essay on the <a href="/perspective/">Author's Perspective</a> page.
+  </p>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-meta">
+        <p class="footer-title">Curiosity Sol 3556 Metrology Archive <span class="mono">v<span data-fact="version">1.0.1</span></span></p>
+        <p class="footer-note">
+          Research &amp; documentation by Justin Bogner / CambrianMinds (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>);
+          code <a href="https://opensource.org/licenses/MIT">MIT</a>.
+          Calibrated Mastcam imagery: NASA/JPL-Caltech/MSSS PDS.
+          DOI: <a href="https://doi.org/10.5281/zenodo.24950324" class="mono"><span data-fact="doi">10.5281/zenodo.24950324</span></a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <nav aria-label="Footer">
+          <ul class="footer-nav">
+            <li><a href="/findings/">Findings</a></li>
+            <li><a href="/explorer/">Explorer</a></li>
+            <li><a href="/limitations/">Limitations</a></li>
+            <li><a href="/method/">Method</a></li>
+            <li><a href="/data/">Data &amp; Cite</a></li>
+            <li><a href="/perspective/">Author's Perspective</a></li>
+            <li><a href="https://github.com/CambrianMinds/curiosity-sol-3556-metrology">GitHub Archive</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle">
+          <span class="theme-opt-dark">Switch to dark theme</span>
+          <span class="theme-opt-light">Switch to light theme</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.35a09d93.js" defer></script>
+  
+</body>
+</html>

@@ -1,0 +1,61 @@
+<p class="kicker">Reproducible Verification Pipeline · Commit ca6e3c2457db → v<span data-fact="version"></span></p>
+<h1>Method &amp; Independent Reproduction</h1>
+<p class="lead">
+  Every measurement in both technical reports and on this website can be independently verified on a fresh
+  Python 3.10+ checkout without external PDS downloads, using the bundled calibrated crops and frozen CSV/JSON
+  records locked by <code>ARCHIVE_MANIFEST.sha256</code>.
+</p>
+
+<h2>1. Provenance &amp; Data Lineage</h2>
+<ol>
+  <li><strong>NASA PDS Source Products:</strong> Calibrated MSL Mastcam-100 right RDR <code>3556MR1025170721700585C00_DRXX</code> (SHA-256 <code><span data-fact="drxx_sha256_short"></span>…</code>) and independent Mastcam-34 left stereo frames <code>3556ML1025170721006376C00_DRXX</code> and <code>3556ML1025170731006377C00_DRXX</code>.</li>
+  <li><strong>Frozen Metrology Baseline:</strong> Primary boundary coordinates (111 stations), CAHVOR geometry, joint M1 parameters, and pre-specified out-of-sample validation records are preserved verbatim from historic archive commit <code>ca6e3c2457dbfc34c3bf0984d5438e7171114a3c</code> under <code>metrology/sources/</code> and <code>metrology/data/</code>.</li>
+  <li><strong>Forward-Modeling Pipeline (v<span data-fact="version"></span>):</strong> Analytic 3D raytracing (<code>cahvor.py</code>, <code>geometry.py</code>, <code>photometry.py</code>), deterministic ROI + <code>DN = 0</code> pixel masking (<code>masks.py</code>), 2-stage Trust-Region Reflective inverse fitting (<code>fit.py</code>), closed-loop boundary re-extraction (<code>closed_loop_metrology.py</code>), joint RGB spectral testing (<code>rgb_spectral.py</code>), and stereo projection (<code>stereo_project.py</code>).</li>
+  <li><strong>Website Fact Synchronization:</strong> This website is generated directly from the verified archive via <code>sync_from_archive.py</code> (which refuses to run if <code>ARCHIVE_MANIFEST.sha256</code> fails) and audited by <code>check_facts.py</code> so no rendered number can drift from the frozen records.</li>
+</ol>
+
+<h2>2. Reproduce Every Check Locally</h2>
+<p>Clone the research archive and install dependencies (<code>numpy</code>, <code>scipy</code>, <code>matplotlib</code>, <code>Pillow</code>):</p>
+<div class="cmd-block">
+  <pre><code id="cmd-clone">git clone {{FACT:repo_url}}.git
+cd curiosity-sol-3556-metrology
+pip install -r requirements.txt</code></pre>
+  <button class="copy-btn" type="button" data-copy-target="cmd-clone">Copy</button>
+</div>
+
+<h3>Verify Primary Metrology Report &amp; Rebuild PDF</h3>
+<div class="cmd-block">
+  <pre><code id="cmd-m1">python metrology/verify_revision.py
+python metrology/build.py</code></pre>
+  <button class="copy-btn" type="button" data-copy-target="cmd-m1">Copy</button>
+</div>
+
+<h3>Verify Forward-Modeling Report &amp; Rebuild PDF</h3>
+<div class="cmd-block">
+  <pre><code id="cmd-fm">python forward-model/verify_paper.py
+python forward-model/build.py</code></pre>
+  <button class="copy-btn" type="button" data-copy-target="cmd-fm">Copy</button>
+</div>
+
+<h3>Run Unit Tests &amp; Synthetic Self-Recovery Test</h3>
+<div class="cmd-block">
+  <pre><code id="cmd-tests">python -m unittest discover -s forward-model/tests -v</code></pre>
+  <button class="copy-btn" type="button" data-copy-target="cmd-tests">Copy</button>
+</div>
+
+<h3>Audit Repository Links, Citations &amp; Frozen SHA-256 Manifest</h3>
+<div class="cmd-block">
+  <pre><code id="cmd-audit">python scripts/verify_links_and_refs.py
+python scripts/freeze_archive.py --verify</code></pre>
+  <button class="copy-btn" type="button" data-copy-target="cmd-audit">Copy</button>
+</div>
+
+<h3>Optional: Re-Run the Full 10-Model 3D Forward Fit (~5 min)</h3>
+<div class="cmd-block">
+  <pre><code id="cmd-refit">python forward-model/src/fit.py
+python forward-model/src/closed_loop_metrology.py
+python forward-model/src/rgb_spectral.py
+python forward-model/src/stereo_project.py
+python forward-model/src/make_paper_figures.py</code></pre>
+  <button class="copy-btn" type="button" data-copy-target="cmd-refit">Copy</button>
+</div>

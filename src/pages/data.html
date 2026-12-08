@@ -1,0 +1,38 @@
+<p class="kicker">Open Data, PDFs &amp; Archival Checksums · v<span data-fact="version"></span></p>
+<h1>Data, Downloads &amp; Citation</h1>
+<p class="lead">
+  All reports, frozen coordinate tables, forward-modeling JSON outputs, and the complete deterministic
+  release bundle are mirrored directly from the SHA-256-verified archive
+  (DOI <a href="https://doi.org/{{FACT:doi}}" class="mono"><span data-fact="doi"></span></a>).
+</p>
+
+<h2>Verified Downloads</h2>
+<p>
+  Every file below is verified against <a href="/downloads/SHA256SUMS" download><code>SHA256SUMS</code></a>
+  at build time. Source code and LaTeX sources are also browsable on
+  <a href="{{FACT:repo_url}}">GitHub</a>.
+</p>
+{{TABLE_DOWNLOADS}}
+
+<h2>Citation (BibTeX)</h2>
+<div class="cmd-block">
+  <pre><code id="cmd-bib">@techreport{bogner2026sol3556,
+  author      = {Bogner, Justin},
+  title       = {Geometric Uniformity and Physics-Based Forward Modeling of a Curiosity Mastcam Object, Sol 3556},
+  institution = {CambrianMinds},
+  year        = {2026},
+  month       = dec,
+  version     = {{{FACT:version}}},
+  doi         = {{{FACT:doi}}},
+  url         = {https://doi.org/{{FACT:doi}}}
+}</code></pre>
+  <button class="copy-btn" type="button" data-copy-target="cmd-bib">Copy</button>
+</div>
+
+<h2>Licenses &amp; Instrument Credits</h2>
+<ul>
+  <li><strong>NASA PDS Imagery:</strong> Calibrated MSL Mastcam RDR products (<code>3556MR1025170721700585C00_DRXX</code>, <code>3556ML1025170721006376C00_DRXX</code>, <code>3556ML1025170731006377C00_DRXX</code>), credit NASA/JPL-Caltech/MSSS, distributed via the <a href="https://pds-geosciences.wustl.edu/missions/msl/">PDS Geosciences Node</a>.</li>
+  <li><strong>Instrument Calibration References:</strong> Bell, J. F., III et al. (2017), <em>Earth and Space Science</em>, <a href="https://doi.org/10.1002/2016EA000219">doi:10.1002/2016EA000219</a>; Malin, M. C. et al. (2017), <em>Earth and Space Science</em>, <a href="https://doi.org/10.1002/2016EA000252">doi:10.1002/2016EA000252</a>.</li>
+  <li><strong>Documentation, Reports &amp; Figures:</strong> Justin Bogner / CambrianMinds — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+  <li><strong>Verification &amp; Forward-Modeling Code:</strong> <a href="https://opensource.org/licenses/MIT">MIT License</a>.</li>
+</ul>

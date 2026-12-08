@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch(e){}</script>
+  <title>Data, Downloads &amp; Citation — Curiosity Sol 3556</title>
+  <meta name="description" content="Download both technical PDFs, frozen CSV/JSON datasets, SHA-256 checksums, the v1.0.1 release archive, and BibTeX/CFF citation metadata.">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Data, Downloads &amp; Citation — Curiosity Sol 3556">
+  <meta property="og:description" content="Download both technical PDFs, frozen CSV/JSON datasets, SHA-256 checksums, the v1.0.1 release archive, and BibTeX/CFF citation metadata.">
+  <meta property="og:image" content="/img/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Data, Downloads &amp; Citation — Curiosity Sol 3556">
+  <meta name="twitter:description" content="Download both technical PDFs, frozen CSV/JSON datasets, SHA-256 checksums, the v1.0.1 release archive, and BibTeX/CFF citation metadata.">
+  <meta name="twitter:image" content="/img/og-card.png">
+  <link rel="stylesheet" href="/assets/site.fe603cca.css">
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Geometric Uniformity and Physics-Based Forward Modeling of a Curiosity Mastcam Object, Sol 3556",
+    "author": {
+      "@type": "Person",
+      "name": "Justin Bogner",
+      "affiliation": { "@type": "Organization", "name": "CambrianMinds" }
+    },
+    "datePublished": "2026-12-08",
+    "version": "1.0.1",
+    "sameAs": "https://doi.org/10.5281/zenodo.24950324",
+    "codeRepository": "https://github.com/CambrianMinds/curiosity-sol-3556-metrology",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/">
+        <span class="brand-kicker">CURIOSITY / SOL 3556</span>
+        <span class="brand-sub">Image Metrology</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/">Overview</a></li>
+          <li><a href="/findings/">Findings</a></li>
+          <li><a href="/explorer/">Explorer</a></li>
+          <li><a href="/limitations/">Limitations</a></li>
+          <li><a href="/method/">Method</a></li>
+          <li><a href="/data/" aria-current="page">Data &amp; Cite</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <p class="kicker">Open Data, PDFs &amp; Archival Checksums · v<span data-fact="version">1.0.1</span></p>
+<h1>Data, Downloads &amp; Citation</h1>
+<p class="lead">
+  All reports, frozen coordinate tables, forward-modeling JSON outputs, and the complete deterministic
+  release bundle are mirrored directly from the SHA-256-verified archive
+  (DOI <a href="https://doi.org/10.5281/zenodo.24950324" class="mono"><span data-fact="doi">10.5281/zenodo.24950324</span></a>).
+</p>
+
+<h2>Verified Downloads</h2>
+<p>
+  Every file below is verified against <a href="/downloads/SHA256SUMS" download><code>SHA256SUMS</code></a>
+  at build time. Source code and LaTeX sources are also browsable on
+  <a href="https://github.com/CambrianMinds/curiosity-sol-3556-metrology">GitHub</a>.
+</p>
+<div tabindex="0" role="region" aria-labelledby="tbl-downloads-caption" class="table-wrapper">
+  <table>
+    <caption id="tbl-downloads-caption">Verified archive downloads (v1.0.1, matching SHA256SUMS)</caption>
+    <thead><tr><th scope="col">File</th><th scope="col">Description</th><th scope="col" class="num">Size</th><th scope="col">SHA-256 (prefix)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="/downloads/3556-metrology.pdf" download>3556-metrology.pdf</a></th><td data-label="Description">Primary Technical Measurement Report (PDF, 5 pages)</td><td data-label="Size" class="num">294.4 KB</td><td data-label="SHA-256 (prefix)"><code>086ac7f5a61a31fe…</code></td></tr>
+      <tr><th scope="row"><a href="/downloads/3556-forward-model.pdf" download>3556-forward-model.pdf</a></th><td data-label="Description">Supporting 3D Forward-Modeling Report (PDF, 9 pages)</td><td data-label="Size" class="num">799.5 KB</td><td data-label="SHA-256 (prefix)"><code>a0d14ce8ebd0dc27…</code></td></tr>
+      <tr><th scope="row"><a href="/downloads/physical-reconstruction-companion.pdf" download>physical-reconstruction-companion.pdf</a></th><td data-label="Description">3D Body-Model, Stereo &amp; Cast-Shadow Companion (PDF)</td><td data-label="Size" class="num">1.01 MB</td><td data-label="SHA-256 (prefix)"><code>b767a5cfb0e25098…</code></td></tr>
+      <tr><th scope="row"><a href="/downloads/boundary-coordinates.csv" download>boundary-coordinates.csv</a></th><td data-label="Description">111 Sub-Pixel Boundary Stations (A, B, C, D) — CSV</td><td data-label="Size" class="num">6.5 KB</td><td data-label="SHA-256 (prefix)"><code>3f505c35fed2816a…</code></td></tr>
+      <tr><th scope="row"><a href="/downloads/prediction-residuals.csv" download>prediction-residuals.csv</a></th><td data-label="Description">Out-of-Sample Prediction Residuals — CSV</td><td data-label="Size" class="num">4.1 KB</td><td data-label="SHA-256 (prefix)"><code>dec4f68fc2ce2c5a…</code></td></tr>
+      <tr><th scope="row"><a href="/downloads/shadow-profile-85dn.csv" download>shadow-profile-85dn.csv</a></th><td data-label="Description">85 DN Cast-Shadow Profile (38 columns) — CSV</td><td data-label="Size" class="num">0.4 KB</td><td data-label="SHA-256 (prefix)"><code>a986ee539f3e7651…</code></td></tr>
+      <tr><th scope="row"><a href="/downloads/fit_results.json" download>fit_results.json</a></th><td data-label="Description">10-Model 3D Radiance Fit Results — JSON</td><td data-label="Size" class="num">29.1 KB</td><td data-label="SHA-256 (prefix)"><code>51087570a7ef1afc…</code></td></tr>
+      <tr><th scope="row"><a href="/downloads/closed_loop_metrology.json" download>closed_loop_metrology.json</a></th><td data-label="Description">Closed-Loop Boundary Re-Extraction Results — JSON</td><td data-label="Size" class="num">6.1 KB</td><td data-label="SHA-256 (prefix)"><code>34427171d6b95273…</code></td></tr>
+      <tr><th scope="row"><a href="/downloads/rgb_spectral_results.json" download>rgb_spectral_results.json</a></th><td data-label="Description">Joint 3-Band RGB Spectral Reflectance Results — JSON</td><td data-label="Size" class="num">11.8 KB</td><td data-label="SHA-256 (prefix)"><code>7ed711909a48851e…</code></td></tr>
+      <tr><th scope="row"><a href="/downloads/stereo_projection_results.json" download>stereo_projection_results.json</a></th><td data-label="Description">Zero-Shape-Refit Mastcam-34 Stereo Results — JSON</td><td data-label="Size" class="num">5.4 KB</td><td data-label="SHA-256 (prefix)"><code>d13c335688e2710d…</code></td></tr>
+      <tr><th scope="row"><a href="/downloads/ARCHIVE_MANIFEST.sha256" download>ARCHIVE_MANIFEST.sha256</a></th><td data-label="Description">SHA-256 Archive Integrity Manifest (73 tracked files)</td><td data-label="Size" class="num">7.3 KB</td><td data-label="SHA-256 (prefix)"><code>4f7ff9f63a049ce9…</code></td></tr>
+      <tr><th scope="row"><a href="/downloads/CITATION.cff" download>CITATION.cff</a></th><td data-label="Description">Machine-Readable Citation Metadata (CFF)</td><td data-label="Size" class="num">1.7 KB</td><td data-label="SHA-256 (prefix)"><code>6547bde3f5f27bf3…</code></td></tr>
+      <tr><th scope="row"><a href="/downloads/curiosity-sol-3556-metrology-v1.0.1.zip" download>curiosity-sol-3556-metrology-v1.0.1.zip</a></th><td data-label="Description">Complete Reproducible Archive Bundle (v1.0.1, ZIP)</td><td data-label="Size" class="num">4.09 MB</td><td data-label="SHA-256 (prefix)"><code>49522f1efdbec088…</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Citation (BibTeX)</h2>
+<div class="cmd-block">
+  <pre><code id="cmd-bib">@techreport{bogner2026sol3556,
+  author      = {Bogner, Justin},
+  title       = {Geometric Uniformity and Physics-Based Forward Modeling of a Curiosity Mastcam Object, Sol 3556},
+  institution = {CambrianMinds},
+  year        = {2026},
+  month       = dec,
+  version     = {1.0.1},
+  doi         = {10.5281/zenodo.24950324},
+  url         = {https://doi.org/10.5281/zenodo.24950324}
+}</code></pre>
+  <button class="copy-btn" type="button" data-copy-target="cmd-bib">Copy</button>
+</div>
+
+<h2>Licenses &amp; Instrument Credits</h2>
+<ul>
+  <li><strong>NASA PDS Imagery:</strong> Calibrated MSL Mastcam RDR products (<code>3556MR1025170721700585C00_DRXX</code>, <code>3556ML1025170721006376C00_DRXX</code>, <code>3556ML1025170731006377C00_DRXX</code>), credit NASA/JPL-Caltech/MSSS, distributed via the <a href="https://pds-geosciences.wustl.edu/missions/msl/">PDS Geosciences Node</a>.</li>
+  <li><strong>Instrument Calibration References:</strong> Bell, J. F., III et al. (2017), <em>Earth and Space Science</em>, <a href="https://doi.org/10.1002/2016EA000219">doi:10.1002/2016EA000219</a>; Malin, M. C. et al. (2017), <em>Earth and Space Science</em>, <a href="https://doi.org/10.1002/2016EA000252">doi:10.1002/2016EA000252</a>.</li>
+  <li><strong>Documentation, Reports &amp; Figures:</strong> Justin Bogner / CambrianMinds — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+  <li><strong>Verification &amp; Forward-Modeling Code:</strong> <a href="https://opensource.org/licenses/MIT">MIT License</a>.</li>
+</ul>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-meta">
+        <p class="footer-title">Curiosity Sol 3556 Metrology Archive <span class="mono">v<span data-fact="version">1.0.1</span></span></p>
+        <p class="footer-note">
+          Research &amp; documentation by Justin Bogner / CambrianMinds (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>);
+          code <a href="https://opensource.org/licenses/MIT">MIT</a>.
+          Calibrated Mastcam imagery: NASA/JPL-Caltech/MSSS PDS.
+          DOI: <a href="https://doi.org/10.5281/zenodo.24950324" class="mono"><span data-fact="doi">10.5281/zenodo.24950324</span></a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <nav aria-label="Footer">
+          <ul class="footer-nav">
+            <li><a href="/findings/">Findings</a></li>
+            <li><a href="/explorer/">Explorer</a></li>
+            <li><a href="/limitations/">Limitations</a></li>
+            <li><a href="/method/">Method</a></li>
+            <li><a href="/data/">Data &amp; Cite</a></li>
+            <li><a href="/perspective/">Author's Perspective</a></li>
+            <li><a href="https://github.com/CambrianMinds/curiosity-sol-3556-metrology">GitHub Archive</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle">
+          <span class="theme-opt-dark">Switch to dark theme</span>
+          <span class="theme-opt-light">Switch to light theme</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.35a09d93.js" defer></script>
+  
+</body>
+</html>

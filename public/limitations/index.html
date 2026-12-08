@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch(e){}</script>
+  <title>Limitations &amp; Epistemic Scope — Curiosity Sol 3556</title>
+  <meta name="description" content="Explicit physical, optical, and statistical bounds of the Curiosity Sol 3556 dataset: far-arc chord length, PSF smoothing, cylinder-versus-frustum trade-off, and selection effects.">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Limitations &amp; Epistemic Scope — Curiosity Sol 3556">
+  <meta property="og:description" content="Explicit physical, optical, and statistical bounds of the Curiosity Sol 3556 dataset: far-arc chord length, PSF smoothing, cylinder-versus-frustum trade-off, and selection effects.">
+  <meta property="og:image" content="/img/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Limitations &amp; Epistemic Scope — Curiosity Sol 3556">
+  <meta name="twitter:description" content="Explicit physical, optical, and statistical bounds of the Curiosity Sol 3556 dataset: far-arc chord length, PSF smoothing, cylinder-versus-frustum trade-off, and selection effects.">
+  <meta name="twitter:image" content="/img/og-card.png">
+  <link rel="stylesheet" href="/assets/site.fe603cca.css">
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Geometric Uniformity and Physics-Based Forward Modeling of a Curiosity Mastcam Object, Sol 3556",
+    "author": {
+      "@type": "Person",
+      "name": "Justin Bogner",
+      "affiliation": { "@type": "Organization", "name": "CambrianMinds" }
+    },
+    "datePublished": "2026-12-08",
+    "version": "1.0.1",
+    "sameAs": "https://doi.org/10.5281/zenodo.24950324",
+    "codeRepository": "https://github.com/CambrianMinds/curiosity-sol-3556-metrology",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/">
+        <span class="brand-kicker">CURIOSITY / SOL 3556</span>
+        <span class="brand-sub">Image Metrology</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/">Overview</a></li>
+          <li><a href="/findings/">Findings</a></li>
+          <li><a href="/explorer/">Explorer</a></li>
+          <li><a href="/limitations/" aria-current="page">Limitations</a></li>
+          <li><a href="/method/">Method</a></li>
+          <li><a href="/data/">Data &amp; Cite</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <p class="kicker">Epistemic Boundaries &amp; Physical Limits</p>
+<h1>What the Data Cannot Establish</h1>
+<p class="lead">
+  A credible measurement record defines its boundaries as clearly as its detections. Every limitation below
+  is documented directly in the primary metrology report and the supporting 3D forward-modeling study.
+</p>
+
+<h2>1. Optical Resolution &amp; Partial Occlusion</h2>
+<ul>
+  <li><strong>Short visible far arc (B):</strong> The exposed far rim spans only <strong><span data-fact="far_chord_px">12.01</span> px (<span data-fact="far_chord_mm">3.52</span> mm)</strong> end-to-end with a sagitta of <strong><span data-fact="far_sag_px">1.44</span> px (<span data-fact="far_sag_mm">0.42</span> mm)</strong>. Transferring the frozen near ellipse verifies curvature consistency across non-overlapping pixels, not independent far-end diameter without a full occlusion model.</li>
+  <li><strong>Self-shadowed near face:</strong> Under Sol 3556 solar geometry (<code>n_near · s = −0.3147</code>, 108.3° from the sun; converged fits 113°–121°), a flat solid end-face sits naturally in complete self-shadow and is photometrically indistinguishable from an internal hollow cavity at Mastcam-100 resolution.</li>
+  <li><strong>Buried lower hemisphere &amp; PSF smoothing:</strong> The lower flank is partially occluded by regolith along Family D (63.91°), and Mastcam-100's optical PSF (<code>σ_inst ≈ 0.825 px</code>, ~0.50 mm FWHM) smooths sub-millimetre surface grain below ~0.3 mm. Image-plane RMS residuals summarize geometric agreement; they are not 3D coordinate-measuring-machine tolerances.</li>
+</ul>
+
+<h2>2. Edge-Definition Sensitivity on the Shaded Far Limb</h2>
+<p>
+  While the sunlit near arc A (0.004 px mean difference), upper straight edge C (0.022 px), and lower flank D (0.000 px)
+  are virtually invariant between extractors, the low-contrast far arc B (mean ΔI = 0.0295, less than half the near-arc
+  contrast) shifts by <strong><span data-fact="cl_b_iso_diff_px">0.57</span> px</strong> on average between the primary
+  report's 0.086 radiance-isocontour rule (<span data-fact="six_anchor_rms_px">0.2084</span> px 6-anchor RMS) and
+  threshold-free radial error-function re-extraction (<span data-fact="cl_obs_b_rms">0.292</span> px). Both remain far
+  tighter than the smooth ellipsoid control (<span data-fact="cl_ell_b_rms">1.163</span> px), but this sensitivity
+  demonstrates why formal per-station localization error (0.06 px floor) understates systematic edge-definition
+  uncertainty on B.
+</p>
+
+<h2>3. Constant-Diameter Cylinder vs. Tapered Frustum</h2>
+<p>
+  In 3D forward modeling under flat or gentle quadratic soil surfaces, tapered frustums achieve lower full-ROI pixel
+  radiance RMS (<span data-fact="fm_frustum_berm_rms">0.01073</span>–<span data-fact="fm_frustum_flat_rms">0.01136</span> vs.
+  <span data-fact="fm_cyl_rms">0.01260</span>) because a tapering lower generator mimics the 63.9° lower soil contact without
+  tilting the axis steeper into the ground. Conversely, constant-diameter cylinders better reproduce the closed-loop
+  6-anchor far-arc curvature (<span data-fact="cl_cyl_b_rms">0.077</span> px vs. <span data-fact="cl_fru_flat_b_rms">0.486</span>–<span data-fact="cl_fru_berm_b_rms">0.505</span> px)
+  and the empirically registered 85 DN cast shadow (0.63–0.79 px vs. 0.87–0.91 px). Both geometries remain clean
+  rotational solids; separating strict zero taper from subtle taper remains bounded by this trade-off.
+</p>
+
+<h2>4. Pixel Correlation &amp; Effective Degrees of Freedom</h2>
+<p>
+  Adjacent DRXX pixels are blurred across Mastcam-100's PSF (Satterthwaite correlation area <code>A_psf = <span data-fact="fm_psf_area">4.27</span> px</code>,
+  reducing <span data-fact="fm_n_px">3,828</span> pixels to <code>N_eff = <span data-fact="fm_n_eff">895.8</span></code>) and
+  demosaiced from a 2×2 Bayer RGGB filter array (combined 3-band factor <code>3 A_psf = <span data-fact="rgb_corr_factor">12.82</span></code>).
+  Nominal pixel ΔAIC values therefore overstate independent-sample likelihood ratios; this site and the v<span data-fact="version">1.0.1</span>
+  forward-modeling paper report correlation-adjusted <strong>ΔAIC_eff</strong> alongside nominal ΔAIC.
+</p>
+
+<h2>5. Single-Target Selection &amp; Unresolved Provenance</h2>
+<ul>
+  <li><strong>No origin or material identification:</strong> Calibrated 3-band broadband imaging establishes a ~19% relative reflectance contrast between object and soil (<code>Obj/Soil = [0.864, 1.000, 1.068]</code>) without identifying a specific mineral, alloy, polymer, or manufacturing process.</li>
+  <li><strong>Selection effect (N = 1):</strong> This target was selected visually from a large planetary archive rather than drawn from a blind random sample, and no control catalogue of natural Martian cylindrical concretions has yet been benchmarked through this exact sub-pixel pipeline.</li>
+  <li><strong>Scope boundary:</strong> Exhaustive MSL spacecraft-hardware provenance audits, ballistic dispersion modeling, and comparative geological surveys lie outside the scope of the measurement reports.</li>
+</ul>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-meta">
+        <p class="footer-title">Curiosity Sol 3556 Metrology Archive <span class="mono">v<span data-fact="version">1.0.1</span></span></p>
+        <p class="footer-note">
+          Research &amp; documentation by Justin Bogner / CambrianMinds (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>);
+          code <a href="https://opensource.org/licenses/MIT">MIT</a>.
+          Calibrated Mastcam imagery: NASA/JPL-Caltech/MSSS PDS.
+          DOI: <a href="https://doi.org/10.5281/zenodo.24950324" class="mono"><span data-fact="doi">10.5281/zenodo.24950324</span></a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <nav aria-label="Footer">
+          <ul class="footer-nav">
+            <li><a href="/findings/">Findings</a></li>
+            <li><a href="/explorer/">Explorer</a></li>
+            <li><a href="/limitations/">Limitations</a></li>
+            <li><a href="/method/">Method</a></li>
+            <li><a href="/data/">Data &amp; Cite</a></li>
+            <li><a href="/perspective/">Author's Perspective</a></li>
+            <li><a href="https://github.com/CambrianMinds/curiosity-sol-3556-metrology">GitHub Archive</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle">
+          <span class="theme-opt-dark">Switch to dark theme</span>
+          <span class="theme-opt-light">Switch to light theme</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.35a09d93.js" defer></script>
+  
+</body>
+</html>

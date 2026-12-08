@@ -1,0 +1,100 @@
+<section class="hero">
+  <div>
+    <p class="kicker">Curiosity Mastcam-100 · Sol 3556 · Archive v<span data-fact="version"></span></p>
+    <h1>Geometric Uniformity &amp; 3D Forward Modeling of a Mars Mastcam Object</h1>
+    <p class="lead">
+      Three separated boundaries on a centimetre-scale object photographed by NASA's Curiosity rover on
+      7 August 2022 match a single six-parameter circular cylinder model to
+      <strong><span data-fact="joint_rms_mm"></span> mm</strong> RMS across 85 sub-pixel measurements—and
+      withstand full 3D CAHVOR raytracing, RGB spectral testing, and independent left-camera stereo checks.
+    </p>
+    <p>
+      Every figure, CSV coordinate table, calibrated pixel crop, and Python verification script is archived
+      under SHA-256 checksums (<span data-fact="n_manifest_files"></span> tracked files, DOI
+      <a href="https://doi.org/{{FACT:doi}}" class="mono"><span data-fact="doi"></span></a>) so anyone can
+      reproduce every number independently.
+    </p>
+    <div class="action-row">
+      <a class="btn btn-primary" href="/explorer/">Launch Pixel Explorer</a>
+      <a class="btn" href="/findings/">Read Findings</a>
+      <a class="btn" href="/downloads/3556-metrology.pdf" download>Primary PDF</a>
+      <a class="btn" href="/downloads/3556-forward-model.pdf" download>Forward-Model PDF</a>
+    </div>
+  </div>
+
+  <figure class="hero-figure">
+    <picture>
+      <source srcset="/img/drxx-crop-4x.webp 380w, /img/drxx-crop-8x.webp 760w" sizes="(max-width: 820px) 92vw, 460px" type="image/webp">
+      <img
+        src="/img/drxx-crop-8x.png"
+        width="760"
+        height="680"
+        fetchpriority="high"
+        alt="Calibrated Mastcam-100 DRXX pixel crop (95 by 85 native pixels, rendered 8x nearest-neighbour) showing the bright centimetre-scale Sol 3556 object partially embedded in Martian regolith."
+      >
+    </picture>
+    <figcaption>
+      Derived display render from calibrated PDS product <code>3556MR1025170721700585C00_DRXX</code>
+      (native origin <code>x=1015..1109, y=935..1019</code>, SHA-256 <code><span data-fact="drxx_sha256_short"></span>…</code>;
+      99.5th-percentile per-band stretch, γ = 1/1.4, nearest-neighbour). Range <span data-fact="range_m"></span> m
+      (<span data-fact="scale_mm_px"></span> mm/px). Image credit: NASA/JPL-Caltech/MSSS.
+    </figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="metrics-heading">
+  <h2 id="metrics-heading">Principal Quantitative Measurements</h2>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-label">Near-End Ellipse (A)</div>
+      <div class="stat-value"><span data-fact="near_major_mm"></span> × <span data-fact="near_minor_mm"></span> mm</div>
+      <div class="stat-sub">Dorsal-locked RMS <span data-fact="near_rms_mm"></span> mm (<span data-fact="near_rms_px"></span> px); b/a = <span data-fact="near_b_over_a"></span></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">6-Param Joint Fit (A+B+C)</div>
+      <div class="stat-value"><span data-fact="joint_rms_mm"></span> mm RMS</div>
+      <div class="stat-sub"><span data-fact="joint_rms_px"></span> px across <span data-fact="joint_n"></span> stations at θ = <span data-fact="joint_theta_deg"></span>°</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Withheld Far-Arc Prediction</div>
+      <div class="stat-value"><span data-fact="six_anchor_rms_mm"></span> mm RMS</div>
+      <div class="stat-sub"><span data-fact="six_anchor_pct_diam"></span>% of diameter (18 withheld pts); guarded blocks <span data-fact="guarded_rear_rms_mm"></span> mm</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">3D Ellipsoid Rejection</div>
+      <div class="stat-value">ΔAIC <span data-fact="fm_ellipsoid_daic"></span></div>
+      <div class="stat-sub">PSF-adjusted ΔAIC_eff <span data-fact="fm_ellipsoid_daic_eff"></span> across <span data-fact="fm_n_px"></span> valid pixels; stereo r = <span data-fact="stereo_r_range"></span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="explore-heading">
+  <h2 id="explore-heading">Navigate the Archive</h2>
+  <div class="card-grid">
+    <article class="card">
+      <h3>Complete Findings</h3>
+      <p>Scale calibration, competing-shape falsification, out-of-sample block validation, 10-model 3D radiance fits, RGB spectroscopy, and stereo checks.</p>
+      <a class="card-link" href="/findings/">View Findings →</a>
+    </article>
+    <article class="card">
+      <h3>Interactive Pixel Explorer</h3>
+      <p>Toggle all 111 measured stations, the exact 6-parameter cylindrical overlay, and the 18 withheld far-arc residual stems directly on the calibrated DRXX pixels.</p>
+      <a class="card-link" href="/explorer/">Open Explorer →</a>
+    </article>
+    <article class="card">
+      <h3>Limitations &amp; Scope</h3>
+      <p>Explicit physical and statistical bounds: far-arc chord length, PSF smoothing, cylinder-versus-frustum trade-off, effective DOF, and selection bias.</p>
+      <a class="card-link" href="/limitations/">Read Limitations →</a>
+    </article>
+    <article class="card">
+      <h3>Method &amp; Reproduction</h3>
+      <p>Run the five self-contained verification scripts locally to confirm every reported metric, unit test, and SHA-256 hash.</p>
+      <a class="card-link" href="/method/">Reproduce Results →</a>
+    </article>
+    <article class="card">
+      <h3>Data, PDFs &amp; Citation</h3>
+      <p>Download both compiled LaTeX PDFs, frozen CSV/JSON records, the complete v<span data-fact="version"></span> zip archive, and BibTeX/CFF citations.</p>
+      <a class="card-link" href="/data/">Access Downloads →</a>
+    </article>
+  </div>
+</section>

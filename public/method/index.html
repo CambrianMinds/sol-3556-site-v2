@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch(e){}</script>
+  <title>Method &amp; Reproduction — Curiosity Sol 3556</title>
+  <meta name="description" content="Reproducible verification pipeline, frozen archive lineage (commit ca6e3c2457db), and the exact commands to verify every metric and rebuild both PDFs.">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Method &amp; Reproduction — Curiosity Sol 3556">
+  <meta property="og:description" content="Reproducible verification pipeline, frozen archive lineage (commit ca6e3c2457db), and the exact commands to verify every metric and rebuild both PDFs.">
+  <meta property="og:image" content="/img/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Method &amp; Reproduction — Curiosity Sol 3556">
+  <meta name="twitter:description" content="Reproducible verification pipeline, frozen archive lineage (commit ca6e3c2457db), and the exact commands to verify every metric and rebuild both PDFs.">
+  <meta name="twitter:image" content="/img/og-card.png">
+  <link rel="stylesheet" href="/assets/site.fe603cca.css">
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Geometric Uniformity and Physics-Based Forward Modeling of a Curiosity Mastcam Object, Sol 3556",
+    "author": {
+      "@type": "Person",
+      "name": "Justin Bogner",
+      "affiliation": { "@type": "Organization", "name": "CambrianMinds" }
+    },
+    "datePublished": "2026-12-08",
+    "version": "1.0.1",
+    "sameAs": "https://doi.org/10.5281/zenodo.24950324",
+    "codeRepository": "https://github.com/CambrianMinds/curiosity-sol-3556-metrology",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/">
+        <span class="brand-kicker">CURIOSITY / SOL 3556</span>
+        <span class="brand-sub">Image Metrology</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/">Overview</a></li>
+          <li><a href="/findings/">Findings</a></li>
+          <li><a href="/explorer/">Explorer</a></li>
+          <li><a href="/limitations/">Limitations</a></li>
+          <li><a href="/method/" aria-current="page">Method</a></li>
+          <li><a href="/data/">Data &amp; Cite</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <p class="kicker">Reproducible Verification Pipeline · Commit ca6e3c2457db → v<span data-fact="version">1.0.1</span></p>
+<h1>Method &amp; Independent Reproduction</h1>
+<p class="lead">
+  Every measurement in both technical reports and on this website can be independently verified on a fresh
+  Python 3.10+ checkout without external PDS downloads, using the bundled calibrated crops and frozen CSV/JSON
+  records locked by <code>ARCHIVE_MANIFEST.sha256</code>.
+</p>
+
+<h2>1. Provenance &amp; Data Lineage</h2>
+<ol>
+  <li><strong>NASA PDS Source Products:</strong> Calibrated MSL Mastcam-100 right RDR <code>3556MR1025170721700585C00_DRXX</code> (SHA-256 <code><span data-fact="drxx_sha256_short">45a3d5e5d32ed823</span>…</code>) and independent Mastcam-34 left stereo frames <code>3556ML1025170721006376C00_DRXX</code> and <code>3556ML1025170731006377C00_DRXX</code>.</li>
+  <li><strong>Frozen Metrology Baseline:</strong> Primary boundary coordinates (111 stations), CAHVOR geometry, joint M1 parameters, and pre-specified out-of-sample validation records are preserved verbatim from historic archive commit <code>ca6e3c2457dbfc34c3bf0984d5438e7171114a3c</code> under <code>metrology/sources/</code> and <code>metrology/data/</code>.</li>
+  <li><strong>Forward-Modeling Pipeline (v<span data-fact="version">1.0.1</span>):</strong> Analytic 3D raytracing (<code>cahvor.py</code>, <code>geometry.py</code>, <code>photometry.py</code>), deterministic ROI + <code>DN = 0</code> pixel masking (<code>masks.py</code>), 2-stage Trust-Region Reflective inverse fitting (<code>fit.py</code>), closed-loop boundary re-extraction (<code>closed_loop_metrology.py</code>), joint RGB spectral testing (<code>rgb_spectral.py</code>), and stereo projection (<code>stereo_project.py</code>).</li>
+  <li><strong>Website Fact Synchronization:</strong> This website is generated directly from the verified archive via <code>sync_from_archive.py</code> (which refuses to run if <code>ARCHIVE_MANIFEST.sha256</code> fails) and audited by <code>check_facts.py</code> so no rendered number can drift from the frozen records.</li>
+</ol>
+
+<h2>2. Reproduce Every Check Locally</h2>
+<p>Clone the research archive and install dependencies (<code>numpy</code>, <code>scipy</code>, <code>matplotlib</code>, <code>Pillow</code>):</p>
+<div class="cmd-block">
+  <pre><code id="cmd-clone">git clone https://github.com/CambrianMinds/curiosity-sol-3556-metrology.git
+cd curiosity-sol-3556-metrology
+pip install -r requirements.txt</code></pre>
+  <button class="copy-btn" type="button" data-copy-target="cmd-clone">Copy</button>
+</div>
+
+<h3>Verify Primary Metrology Report &amp; Rebuild PDF</h3>
+<div class="cmd-block">
+  <pre><code id="cmd-m1">python metrology/verify_revision.py
+python metrology/build.py</code></pre>
+  <button class="copy-btn" type="button" data-copy-target="cmd-m1">Copy</button>
+</div>
+
+<h3>Verify Forward-Modeling Report &amp; Rebuild PDF</h3>
+<div class="cmd-block">
+  <pre><code id="cmd-fm">python forward-model/verify_paper.py
+python forward-model/build.py</code></pre>
+  <button class="copy-btn" type="button" data-copy-target="cmd-fm">Copy</button>
+</div>
+
+<h3>Run Unit Tests &amp; Synthetic Self-Recovery Test</h3>
+<div class="cmd-block">
+  <pre><code id="cmd-tests">python -m unittest discover -s forward-model/tests -v</code></pre>
+  <button class="copy-btn" type="button" data-copy-target="cmd-tests">Copy</button>
+</div>
+
+<h3>Audit Repository Links, Citations &amp; Frozen SHA-256 Manifest</h3>
+<div class="cmd-block">
+  <pre><code id="cmd-audit">python scripts/verify_links_and_refs.py
+python scripts/freeze_archive.py --verify</code></pre>
+  <button class="copy-btn" type="button" data-copy-target="cmd-audit">Copy</button>
+</div>
+
+<h3>Optional: Re-Run the Full 10-Model 3D Forward Fit (~5 min)</h3>
+<div class="cmd-block">
+  <pre><code id="cmd-refit">python forward-model/src/fit.py
+python forward-model/src/closed_loop_metrology.py
+python forward-model/src/rgb_spectral.py
+python forward-model/src/stereo_project.py
+python forward-model/src/make_paper_figures.py</code></pre>
+  <button class="copy-btn" type="button" data-copy-target="cmd-refit">Copy</button>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-meta">
+        <p class="footer-title">Curiosity Sol 3556 Metrology Archive <span class="mono">v<span data-fact="version">1.0.1</span></span></p>
+        <p class="footer-note">
+          Research &amp; documentation by Justin Bogner / CambrianMinds (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>);
+          code <a href="https://opensource.org/licenses/MIT">MIT</a>.
+          Calibrated Mastcam imagery: NASA/JPL-Caltech/MSSS PDS.
+          DOI: <a href="https://doi.org/10.5281/zenodo.24950324" class="mono"><span data-fact="doi">10.5281/zenodo.24950324</span></a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <nav aria-label="Footer">
+          <ul class="footer-nav">
+            <li><a href="/findings/">Findings</a></li>
+            <li><a href="/explorer/">Explorer</a></li>
+            <li><a href="/limitations/">Limitations</a></li>
+            <li><a href="/method/">Method</a></li>
+            <li><a href="/data/">Data &amp; Cite</a></li>
+            <li><a href="/perspective/">Author's Perspective</a></li>
+            <li><a href="https://github.com/CambrianMinds/curiosity-sol-3556-metrology">GitHub Archive</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle">
+          <span class="theme-opt-dark">Switch to dark theme</span>
+          <span class="theme-opt-light">Switch to light theme</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.35a09d93.js" defer></script>
+  
+</body>
+</html>

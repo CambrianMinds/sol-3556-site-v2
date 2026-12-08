@@ -1,0 +1,560 @@
+{
+  "facts": {
+    "version": "1.0.1",
+    "doi": "10.5281/zenodo.24950324",
+    "date_released": "2026-12-08",
+    "repo_url": "https://github.com/CambrianMinds/curiosity-sol-3556-metrology",
+    "range_m": "3.957",
+    "scale_mm_px": "0.293",
+    "stereo_range_1_m": "3.970",
+    "stereo_range_2_m": "3.950",
+    "near_major_mm": "11.73",
+    "near_minor_mm": "9.87",
+    "near_b_over_a": "0.8411",
+    "near_rms_px": "0.162",
+    "near_rms_mm": "0.047",
+    "dorsal_span_mm": "10.66",
+    "dorsal_theta_deg": "28.89",
+    "dorsal_rms_px": "0.242",
+    "dorsal_rms_mm": "0.071",
+    "far_chord_px": "12.01",
+    "far_chord_mm": "3.52",
+    "far_sag_px": "1.44",
+    "far_sag_mm": "0.42",
+    "joint_n": "85",
+    "joint_rms_px": "0.379",
+    "joint_rms_mm": "0.111",
+    "joint_theta_deg": "30.32",
+    "six_anchor_rms_px": "0.2084",
+    "six_anchor_rms_mm": "0.061",
+    "six_anchor_pct_diam": "0.52",
+    "six_anchor_max_px": "0.3938",
+    "six_anchor_max_mm": "0.115",
+    "guarded_rear_rms_px": "0.2429",
+    "guarded_rear_rms_mm": "0.071",
+    "guarded_rear_pct_diam": "0.61",
+    "guarded_joint_rms_px": "0.7233",
+    "guarded_joint_rms_mm": "0.212",
+    "dorsal_withheld_rms_px": "1.9092",
+    "dorsal_withheld_rms_mm": "0.559",
+    "fm_n_px": "3,828",
+    "fm_n_eff": "895.8",
+    "fm_psf_area": "4.27",
+    "fm_rms_range": "0.0107\u20130.0127",
+    "fm_chi2_range": "1.91\u20132.67",
+    "fm_ellipsoid_daic": "+13,783",
+    "fm_ellipsoid_daic_eff": "+3,221",
+    "fm_ellipsoid_rms": "0.01826",
+    "fm_cyl_rms": "0.01260",
+    "fm_frustum_berm_rms": "0.01073",
+    "fm_frustum_flat_rms": "0.01136",
+    "cl_obs_b_rms": "0.292",
+    "cl_cyl_b_rms": "0.077",
+    "cl_fru_flat_b_rms": "0.486",
+    "cl_fru_berm_b_rms": "0.505",
+    "cl_ell_b_rms": "1.163",
+    "cl_b_iso_diff_px": "0.57",
+    "rgb_n_total": "11,484",
+    "rgb_daic_range": "+1,243\u20131,684",
+    "rgb_daic_eff_range": "+93\u2013128",
+    "rgb_obj_rb_range": "2.29\u20132.38",
+    "rgb_soil_rb_range": "2.79\u20132.94",
+    "rgb_corr_factor": "12.82",
+    "stereo_r_range": "0.822\u20130.842",
+    "stereo_ell_r_range": "0.718\u20130.733",
+    "drxx_sha256_short": "45a3d5e5d32ed823",
+    "n_manifest_files": "73"
+  },
+  "crop": {
+    "x0": 1015,
+    "x1": 1110,
+    "y0": 935,
+    "y1": 1020,
+    "width_px": 95,
+    "height_px": 85,
+    "display_width_px": 760,
+    "display_height_px": 680,
+    "drxx_sha256": "45a3d5e5d32ed823e8a3e2ff0dc0f5ffeb5bd546c81be8d51e06c9f241b5e1fd"
+  },
+  "figures": {
+    "fig-object-map": {
+      "width": 1086,
+      "height": 420
+    },
+    "fig-joint": {
+      "width": 1014,
+      "height": 404
+    },
+    "fig-transfer": {
+      "width": 1086,
+      "height": 373
+    },
+    "fig-model-selection": {
+      "width": 1101,
+      "height": 507
+    },
+    "fig-radiance-comparison": {
+      "width": 901,
+      "height": 1115
+    },
+    "fig-rgb-spectral": {
+      "width": 1101,
+      "height": 658
+    },
+    "fig-stereo-projection": {
+      "width": 1101,
+      "height": 579
+    }
+  },
+  "tables": {
+    "conic": [
+      {
+        "key": "ellipse_fixed_dorsal",
+        "label": "Ellipse (axis locked to dorsal 28.89\u00b0)",
+        "k": 4,
+        "rms_px": "0.1618",
+        "max_px": "0.5147",
+        "chi2_red": "1.19",
+        "daic": "0.0"
+      },
+      {
+        "key": "ellipse_free",
+        "label": "Ellipse (free orientation, 32.70\u00b0)",
+        "k": 5,
+        "rms_px": "0.1639",
+        "max_px": "0.5037",
+        "chi2_red": "1.24",
+        "daic": "+2.4"
+      },
+      {
+        "key": "circle",
+        "label": "Circle",
+        "k": 3,
+        "rms_px": "0.4551",
+        "max_px": "1.1600",
+        "chi2_red": "11.18",
+        "daic": "+319.1"
+      },
+      {
+        "key": "parabola",
+        "label": "Parabola",
+        "k": 4,
+        "rms_px": "0.5931",
+        "max_px": "1.2641",
+        "chi2_red": "19.25",
+        "daic": "+560.0"
+      },
+      {
+        "key": "facets3",
+        "label": "3-segment polygonal facets",
+        "k": 6,
+        "rms_px": "0.6256",
+        "max_px": "1.3628",
+        "chi2_red": "22.76",
+        "daic": "+627.1"
+      },
+      {
+        "key": "facets2",
+        "label": "2-segment polygonal facets",
+        "k": 4,
+        "rms_px": "1.4138",
+        "max_px": "2.6793",
+        "chi2_red": "115.02",
+        "daic": "+3,529.0"
+      }
+    ],
+    "forward_model": [
+      {
+        "key": "perp_frustum_berm_lommel",
+        "k": 18,
+        "rms": "0.01073",
+        "chi2_red": "1.91",
+        "aic": "7,312.1",
+        "daic": "0",
+        "daic_eff": "0",
+        "geom": "6.03 \u2192 2.64 mm, L = 20.6 mm"
+      },
+      {
+        "key": "perp_frustum_flat_lommel",
+        "k": 15,
+        "rms": "0.01136",
+        "chi2_red": "2.14",
+        "aic": "8,190.6",
+        "daic": "+879",
+        "daic_eff": "+201",
+        "geom": "5.99 \u2192 2.48 mm, L = 22.8 mm"
+      },
+      {
+        "key": "oblique_cylinder_flat_lommel",
+        "k": 18,
+        "rms": "0.01216",
+        "chi2_red": "2.45",
+        "aic": "9,376.1",
+        "daic": "+2,064",
+        "daic_eff": "+483",
+        "geom": "6.23 \u2192 6.23 mm, L = 22.5 mm"
+      },
+      {
+        "key": "perp_cylinder_berm_lommel",
+        "k": 17,
+        "rms": "0.01244",
+        "chi2_red": "2.57",
+        "aic": "9,815.5",
+        "daic": "+2,503",
+        "daic_eff": "+584",
+        "geom": "6.12 \u2192 6.12 mm, L = 20.9 mm"
+      },
+      {
+        "key": "perp_cylinder_flat_lommel",
+        "k": 14,
+        "rms": "0.01260",
+        "chi2_red": "2.63",
+        "aic": "10,058.3",
+        "daic": "+2,746",
+        "daic_eff": "+637",
+        "geom": "6.01 \u2192 6.01 mm, L = 19.4 mm"
+      },
+      {
+        "key": "perp_cylinder_flat_oren",
+        "k": 14,
+        "rms": "0.01262",
+        "chi2_red": "2.64",
+        "aic": "10,097.2",
+        "daic": "+2,785",
+        "daic_eff": "+646",
+        "geom": "6.15 \u2192 6.15 mm, L = 18.7 mm"
+      },
+      {
+        "key": "hollow_cylinder_flat_lommel",
+        "k": 16,
+        "rms": "0.01263",
+        "chi2_red": "2.65",
+        "aic": "10,116.6",
+        "daic": "+2,805",
+        "daic_eff": "+653",
+        "geom": "5.94 \u2192 5.94 mm, L = 19.7 mm"
+      },
+      {
+        "key": "perp_cylinder_flat_lambert",
+        "k": 13,
+        "rms": "0.01269",
+        "chi2_red": "2.67",
+        "aic": "10,196.5",
+        "daic": "+2,884",
+        "daic_eff": "+667",
+        "geom": "6.16 \u2192 6.16 mm, L = 19.1 mm"
+      },
+      {
+        "key": "perp_cylinder_flat_spec",
+        "k": 15,
+        "rms": "0.01269",
+        "chi2_red": "2.67",
+        "aic": "10,207.0",
+        "daic": "+2,895",
+        "daic_eff": "+673",
+        "geom": "6.12 \u2192 6.12 mm, L = 18.9 mm"
+      },
+      {
+        "key": "ellipsoid_flat_lommel",
+        "k": 15,
+        "rms": "0.01826",
+        "chi2_red": "5.52",
+        "aic": "21,095.2",
+        "daic": "+13,783",
+        "daic_eff": "+3,221",
+        "geom": "7.78 \u2192 7.78 mm, L = 20.1 mm"
+      }
+    ],
+    "closed_loop": [
+      {
+        "key": "Observed DRXX",
+        "c_deg": "28.80\u00b0",
+        "d_deg": "63.91\u00b0",
+        "ba": "0.8407",
+        "a_rms": "0.156",
+        "b_6anc": "0.292",
+        "c2c": "34.51\u00b0",
+        "shift": "-3.91"
+      },
+      {
+        "key": "perp_cylinder_flat_lommel",
+        "c_deg": "27.62\u00b0",
+        "d_deg": "64.44\u00b0",
+        "ba": "0.7177",
+        "a_rms": "0.691",
+        "b_6anc": "0.077",
+        "c2c": "32.23\u00b0",
+        "shift": "-3.13"
+      },
+      {
+        "key": "perp_cylinder_flat_lambert",
+        "c_deg": "28.49\u00b0",
+        "d_deg": "64.00\u00b0",
+        "ba": "0.6937",
+        "a_rms": "0.836",
+        "b_6anc": "0.139",
+        "c2c": "34.02\u00b0",
+        "shift": "-3.73"
+      },
+      {
+        "key": "hollow_cylinder_flat_lommel",
+        "c_deg": "27.85\u00b0",
+        "d_deg": "64.41\u00b0",
+        "ba": "0.7187",
+        "a_rms": "0.706",
+        "b_6anc": "0.083",
+        "c2c": "32.43\u00b0",
+        "shift": "-3.11"
+      },
+      {
+        "key": "perp_frustum_flat_lommel",
+        "c_deg": "28.32\u00b0",
+        "d_deg": "64.15\u00b0",
+        "ba": "0.8672",
+        "a_rms": "0.183",
+        "b_6anc": "0.486",
+        "c2c": "35.04\u00b0",
+        "shift": "-4.57"
+      },
+      {
+        "key": "perp_frustum_berm_lommel",
+        "c_deg": "28.35\u00b0",
+        "d_deg": "64.29\u00b0",
+        "ba": "0.7822",
+        "a_rms": "0.373",
+        "b_6anc": "0.505",
+        "c2c": "33.58\u00b0",
+        "shift": "-3.70"
+      },
+      {
+        "key": "oblique_cylinder_flat_lommel",
+        "c_deg": "28.74\u00b0",
+        "d_deg": "63.76\u00b0",
+        "ba": "0.6949",
+        "a_rms": "0.736",
+        "b_6anc": "0.478",
+        "c2c": "38.08\u00b0",
+        "shift": "-6.04"
+      },
+      {
+        "key": "ellipsoid_flat_lommel",
+        "c_deg": "16.40\u00b0",
+        "d_deg": "71.98\u00b0",
+        "ba": "0.6437",
+        "a_rms": "2.374",
+        "b_6anc": "1.163",
+        "c2c": "25.58\u00b0",
+        "shift": "-7.03"
+      }
+    ],
+    "rgb": [
+      {
+        "key": "perp_frustum_berm_lommel",
+        "chi2_red": "3.32",
+        "daic": "+1,243.3",
+        "daic_eff": "+93.3",
+        "obj_rb": "2.381",
+        "soil_rb": "2.941",
+        "rel_rgb": "[0.864, 1.000, 1.067]"
+      },
+      {
+        "key": "perp_frustum_flat_lommel",
+        "chi2_red": "3.65",
+        "daic": "+1,379.1",
+        "daic_eff": "+103.9",
+        "obj_rb": "2.333",
+        "soil_rb": "2.883",
+        "rel_rgb": "[0.864, 1.000, 1.068]"
+      },
+      {
+        "key": "oblique_cylinder_flat_lommel",
+        "chi2_red": "4.20",
+        "daic": "+1,684.1",
+        "daic_eff": "+127.7",
+        "obj_rb": "2.296",
+        "soil_rb": "2.837",
+        "rel_rgb": "[0.865, 1.000, 1.069]"
+      },
+      {
+        "key": "perp_cylinder_berm_lommel",
+        "chi2_red": "4.42",
+        "daic": "+1,341.5",
+        "daic_eff": "+100.9",
+        "obj_rb": "2.341",
+        "soil_rb": "2.861",
+        "rel_rgb": "[0.870, 1.000, 1.064]"
+      },
+      {
+        "key": "perp_cylinder_flat_lommel",
+        "chi2_red": "4.48",
+        "daic": "+1,370.1",
+        "daic_eff": "+103.2",
+        "obj_rb": "2.291",
+        "soil_rb": "2.792",
+        "rel_rgb": "[0.871, 1.000, 1.062]"
+      },
+      {
+        "key": "ellipsoid_flat_lommel",
+        "chi2_red": "9.28",
+        "daic": "+1,693.0",
+        "daic_eff": "+128.4",
+        "obj_rb": "2.263",
+        "soil_rb": "2.792",
+        "rel_rgb": "[0.869, 1.000, 1.073]"
+      }
+    ],
+    "stereo": [
+      {
+        "key": "perp_frustum_flat_lommel",
+        "f1_r": "0.836",
+        "f1_rms": "0.01726",
+        "f2_r": "0.842",
+        "f2_rms": "0.01444",
+        "f1_sh": "(-0.75, +2.25)",
+        "f2_sh": "(+0.50, +2.50)"
+      },
+      {
+        "key": "oblique_cylinder_flat_lommel",
+        "f1_r": "0.828",
+        "f1_rms": "0.01722",
+        "f2_r": "0.836",
+        "f2_rms": "0.01448",
+        "f1_sh": "(-0.75, +2.25)",
+        "f2_sh": "(+0.50, +2.50)"
+      },
+      {
+        "key": "perp_frustum_berm_lommel",
+        "f1_r": "0.825",
+        "f1_rms": "0.01841",
+        "f2_r": "0.833",
+        "f2_rms": "0.01514",
+        "f1_sh": "(-0.75, +2.25)",
+        "f2_sh": "(+0.50, +2.50)"
+      },
+      {
+        "key": "perp_cylinder_flat_lommel",
+        "f1_r": "0.822",
+        "f1_rms": "0.01745",
+        "f2_r": "0.829",
+        "f2_rms": "0.01471",
+        "f1_sh": "(-0.75, +2.25)",
+        "f2_sh": "(+0.50, +2.50)"
+      },
+      {
+        "key": "ellipsoid_flat_lommel",
+        "f1_r": "0.720",
+        "f1_rms": "0.01913",
+        "f2_r": "0.733",
+        "f2_rms": "0.01693",
+        "f1_sh": "(-0.50, +2.25)",
+        "f2_sh": "(+0.75, +2.50)"
+      }
+    ]
+  },
+  "downloads": [
+    {
+      "filename": "3556-metrology.pdf",
+      "description": "Primary Technical Measurement Report (PDF, 5 pages)",
+      "size_bytes": 301428,
+      "size_human": "294.4 KB",
+      "sha256": "086ac7f5a61a31fee176fa0083a88e324a8ae2d8e1a569958d0fb9ad4397a6b8",
+      "sha256_short": "086ac7f5a61a31fe"
+    },
+    {
+      "filename": "3556-forward-model.pdf",
+      "description": "Supporting 3D Forward-Modeling Report (PDF, 9 pages)",
+      "size_bytes": 818735,
+      "size_human": "799.5 KB",
+      "sha256": "a0d14ce8ebd0dc276808f00e2af1267a1f3bde0e0faad518cf545f884c02c0a0",
+      "sha256_short": "a0d14ce8ebd0dc27"
+    },
+    {
+      "filename": "physical-reconstruction-companion.pdf",
+      "description": "3D Body-Model, Stereo & Cast-Shadow Companion (PDF)",
+      "size_bytes": 1060737,
+      "size_human": "1.01 MB",
+      "sha256": "b767a5cfb0e250981a43f5c16a8c9045eb10fa5f92bce4d052ea2b7f3b52511e",
+      "sha256_short": "b767a5cfb0e25098"
+    },
+    {
+      "filename": "boundary-coordinates.csv",
+      "description": "111 Sub-Pixel Boundary Stations (A, B, C, D) \u2014 CSV",
+      "size_bytes": 6689,
+      "size_human": "6.5 KB",
+      "sha256": "3f505c35fed2816a894b4d06d881cda1e7a488f4c158f48f9807d99b2c8bdf86",
+      "sha256_short": "3f505c35fed2816a"
+    },
+    {
+      "filename": "prediction-residuals.csv",
+      "description": "Out-of-Sample Prediction Residuals \u2014 CSV",
+      "size_bytes": 4153,
+      "size_human": "4.1 KB",
+      "sha256": "dec4f68fc2ce2c5a4bc37fd3cc0b746fc31731ffe31bc689f91bf9efdcd27251",
+      "sha256_short": "dec4f68fc2ce2c5a"
+    },
+    {
+      "filename": "shadow-profile-85dn.csv",
+      "description": "85 DN Cast-Shadow Profile (38 columns) \u2014 CSV",
+      "size_bytes": 396,
+      "size_human": "0.4 KB",
+      "sha256": "a986ee539f3e7651ded50da7fecb163b623537beac8a71b603271a1926f53c84",
+      "sha256_short": "a986ee539f3e7651"
+    },
+    {
+      "filename": "fit_results.json",
+      "description": "10-Model 3D Radiance Fit Results \u2014 JSON",
+      "size_bytes": 29818,
+      "size_human": "29.1 KB",
+      "sha256": "51087570a7ef1afc95372765e4d3940628e8d72cc653d35b80401484ab832f23",
+      "sha256_short": "51087570a7ef1afc"
+    },
+    {
+      "filename": "closed_loop_metrology.json",
+      "description": "Closed-Loop Boundary Re-Extraction Results \u2014 JSON",
+      "size_bytes": 6270,
+      "size_human": "6.1 KB",
+      "sha256": "34427171d6b9527394c4c84ede6956b3a076e97b118a954dbf5e9c9866b2f390",
+      "sha256_short": "34427171d6b95273"
+    },
+    {
+      "filename": "rgb_spectral_results.json",
+      "description": "Joint 3-Band RGB Spectral Reflectance Results \u2014 JSON",
+      "size_bytes": 12096,
+      "size_human": "11.8 KB",
+      "sha256": "7ed711909a48851eba4698bc6573bc4bf41184ce7396df0aa27d2ef6143eeeff",
+      "sha256_short": "7ed711909a48851e"
+    },
+    {
+      "filename": "stereo_projection_results.json",
+      "description": "Zero-Shape-Refit Mastcam-34 Stereo Results \u2014 JSON",
+      "size_bytes": 5540,
+      "size_human": "5.4 KB",
+      "sha256": "d13c335688e2710d601df0be8eea3d233dc071feae2f0857236657229d40fff7",
+      "sha256_short": "d13c335688e2710d"
+    },
+    {
+      "filename": "ARCHIVE_MANIFEST.sha256",
+      "description": "SHA-256 Archive Integrity Manifest (73 tracked files)",
+      "size_bytes": 7466,
+      "size_human": "7.3 KB",
+      "sha256": "4f7ff9f63a049ce9b2eba8c4c5dfd1ef7eccade957d09d7445d38be637eb7412",
+      "sha256_short": "4f7ff9f63a049ce9"
+    },
+    {
+      "filename": "CITATION.cff",
+      "description": "Machine-Readable Citation Metadata (CFF)",
+      "size_bytes": 1756,
+      "size_human": "1.7 KB",
+      "sha256": "6547bde3f5f27bf3f317ec1b11a341c0e2db5f763a5bc4ecd4c60a620025099d",
+      "sha256_short": "6547bde3f5f27bf3"
+    },
+    {
+      "filename": "curiosity-sol-3556-metrology-v1.0.1.zip",
+      "description": "Complete Reproducible Archive Bundle (v1.0.1, ZIP)",
+      "size_bytes": 4283566,
+      "size_human": "4.09 MB",
+      "sha256": "49522f1efdbec0883cdd9a04ec4401756c0aa5dbaffe8883b4a485c56026537b",
+      "sha256_short": "49522f1efdbec088"
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch(e){}</script>
+  <title>Interactive Explorer — Curiosity Sol 3556</title>
+  <meta name="description" content="Inspect the 111 measured boundary stations, the 6-parameter cylindrical fit, and the withheld far-arc prediction directly over calibrated Mastcam-100 pixels.">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Interactive Explorer — Curiosity Sol 3556">
+  <meta property="og:description" content="Inspect the 111 measured boundary stations, the 6-parameter cylindrical fit, and the withheld far-arc prediction directly over calibrated Mastcam-100 pixels.">
+  <meta property="og:image" content="/img/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Interactive Explorer — Curiosity Sol 3556">
+  <meta name="twitter:description" content="Inspect the 111 measured boundary stations, the 6-parameter cylindrical fit, and the withheld far-arc prediction directly over calibrated Mastcam-100 pixels.">
+  <meta name="twitter:image" content="/img/og-card.png">
+  <link rel="stylesheet" href="/assets/site.fe603cca.css">
+  <link rel="stylesheet" href="/assets/explorer.8e334978.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Geometric Uniformity and Physics-Based Forward Modeling of a Curiosity Mastcam Object, Sol 3556",
+    "author": {
+      "@type": "Person",
+      "name": "Justin Bogner",
+      "affiliation": { "@type": "Organization", "name": "CambrianMinds" }
+    },
+    "datePublished": "2026-12-08",
+    "version": "1.0.1",
+    "sameAs": "https://doi.org/10.5281/zenodo.24950324",
+    "codeRepository": "https://github.com/CambrianMinds/curiosity-sol-3556-metrology",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/">
+        <span class="brand-kicker">CURIOSITY / SOL 3556</span>
+        <span class="brand-sub">Image Metrology</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/">Overview</a></li>
+          <li><a href="/findings/">Findings</a></li>
+          <li><a href="/explorer/" aria-current="page">Explorer</a></li>
+          <li><a href="/limitations/">Limitations</a></li>
+          <li><a href="/method/">Method</a></li>
+          <li><a href="/data/">Data &amp; Cite</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <p class="kicker">Interactive Metrology Overlay · Native DRXX Pixel Grid</p>
+<h1>Sol 3556 Pixel &amp; Boundary Explorer</h1>
+<p class="lead">
+  Inspect the 111 sub-pixel stations (<code>boundary-coordinates.csv</code>), the exact six-parameter
+  cylindrical model (M1), and the withheld far-arc curvature transfer directly over the calibrated
+  Mastcam-100 <code>DRXX</code> pixel array.
+</p>
+
+<div class="explorer-layout">
+  <div class="explorer-stage">
+    <div class="explorer-canvas-wrap">
+      <img
+        id="explorer-img"
+        class="explorer-img"
+        src="/img/drxx-crop-8x.webp"
+        width="760"
+        height="680"
+        alt="Calibrated Mastcam-100 DRXX 95 by 85 pixel crop centered on the Sol 3556 object, rendered nearest-neighbour for exact pixel alignment."
+      >
+      <svg
+        id="explorer-svg"
+        class="explorer-svg"
+        viewBox="1014.5 934.5 95 85"
+        role="img"
+        aria-label="Interactive vector overlay of measured boundary stations A, B, C, D, the six-parameter cylinder fit, and withheld far-arc residual stems."
+      ></svg>
+    </div>
+    <p class="explorer-caption">
+      Derived display render from <code>calibrated_crops.npz</code> (<code>3556MR1025170721700585C00_DRXX</code>,
+      SHA-256 <code><span data-fact="drxx_sha256_short">45a3d5e5d32ed823</span>…</code>; native pixel centres <code>x = 1015..1109, y = 935..1019</code>).
+      Hover or focus any station mark to inspect its coordinates, localization uncertainty, and radiance contrast.
+      Image credit: NASA/JPL-Caltech/MSSS.
+    </p>
+  </div>
+
+  <aside class="explorer-panel" aria-label="Explorer controls and readouts">
+    <fieldset class="control-group">
+      <legend>Boundary Stations</legend>
+      <div class="toggle-list">
+        <label class="toggle-item">
+          <input type="checkbox" data-layer="A" checked>
+          <span class="swatch swatch-a" aria-hidden="true"></span>
+          <span>Family A — Near arc (35 pts)</span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" data-layer="B" checked>
+          <span class="swatch swatch-b" aria-hidden="true"></span>
+          <span>Family B — Far arc (24 pts; white = 6 anchors)</span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" data-layer="C" checked>
+          <span class="swatch swatch-c" aria-hidden="true"></span>
+          <span>Family C — Upper straight edge (26 pts)</span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" data-layer="D">
+          <span class="swatch swatch-d" aria-hidden="true"></span>
+          <span>Family D — Lower soil transition (26 pts, excluded)</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="control-group">
+      <legend>Geometric Models &amp; Backdrop</legend>
+      <div class="toggle-list">
+        <label class="toggle-item">
+          <input type="checkbox" data-layer="m1" checked>
+          <span class="swatch swatch-m1" aria-hidden="true"></span>
+          <span>6-Parameter Joint Cylinder (M1, <span data-fact="joint_rms_px">0.379</span> px RMS)</span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" data-layer="transfer">
+          <span class="swatch swatch-tr" aria-hidden="true"></span>
+          <span>Withheld Far-Arc Transfer (<span data-fact="six_anchor_rms_px">0.2084</span> px RMS; 5× stems)</span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="toggle-lum">
+          <span>Show grayscale luminance stretch</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="inspector-box" aria-live="polite">
+      <h3>Selected Station</h3>
+      <p id="station-readout" class="mono">Hover or tab to any station mark on the image to inspect its frozen record.</p>
+    </div>
+
+    <div class="inspector-box">
+      <h3>Six Parameters of M1</h3>
+      <dl id="m1-params" class="param-list">
+        <dt>Joint RMS (85 pts)</dt>
+        <dd><span data-fact="joint_rms_px">0.379</span> px (<span data-fact="joint_rms_mm">0.111</span> mm)</dd>
+        <dt>Axis angle θ</dt>
+        <dd><span data-fact="joint_theta_deg">30.32</span>°</dd>
+        <dt>Scale</dt>
+        <dd><span data-fact="scale_mm_px">0.293</span> mm/px</dd>
+      </dl>
+    </div>
+  </aside>
+</div>
+
+<section aria-labelledby="explorer-notes-heading">
+  <h2 id="explorer-notes-heading">Coordinate Provenance &amp; Accessible Summary</h2>
+  <p>
+    Unlike the 82 × 73 archived display crop <code>native.png</code> (whose subframe origin was not recorded in its
+    generating log), this explorer renders directly from the calibrated float64 <code>DRXX</code> pixel array so
+    every vector coordinate maps onto its exact native sensor pixel centre. The 85 DN cast-shadow contour resides in
+    a separate <code>DRCL</code> coordinate grid and is therefore reported in the companion document rather than
+    drawn over <code>DRXX</code>.
+  </p>
+  <div tabindex="0" role="region" aria-labelledby="tbl-stations-summary-caption" class="table-wrapper">
+  <table>
+    <caption id="tbl-stations-summary-caption">Summary of the 111 measured boundary stations displayed in the interactive explorer</caption>
+    <thead><tr><th scope="col">Family</th><th scope="col">Description</th><th scope="col" class="num">Stations</th><th scope="col" class="num">Mean σ_q (px)</th><th scope="col" class="num">Mean ΔI (rad)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Family A</th><td data-label="Description">Near arc (sunlit rim)</td><td data-label="Stations" class="num">35</td><td data-label="Mean σ_q (px)" class="num">0.069</td><td data-label="Mean ΔI (rad)" class="num">0.0644</td></tr>
+      <tr><th scope="row">Family B</th><td data-label="Description">Far arc (partially buried)</td><td data-label="Stations" class="num">24</td><td data-label="Mean σ_q (px)" class="num">0.060</td><td data-label="Mean ΔI (rad)" class="num">0.0295</td></tr>
+      <tr><th scope="row">Family C</th><td data-label="Description">Upper longitudinal edge</td><td data-label="Stations" class="num">26</td><td data-label="Mean σ_q (px)" class="num">0.045</td><td data-label="Mean ΔI (rad)" class="num">0.0473</td></tr>
+      <tr><th scope="row">Family D</th><td data-label="Description">Lower soil transition (excluded)</td><td data-label="Stations" class="num">26</td><td data-label="Mean σ_q (px)" class="num">0.448</td><td data-label="Mean ΔI (rad)" class="num">0.0436</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-meta">
+        <p class="footer-title">Curiosity Sol 3556 Metrology Archive <span class="mono">v<span data-fact="version">1.0.1</span></span></p>
+        <p class="footer-note">
+          Research &amp; documentation by Justin Bogner / CambrianMinds (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>);
+          code <a href="https://opensource.org/licenses/MIT">MIT</a>.
+          Calibrated Mastcam imagery: NASA/JPL-Caltech/MSSS PDS.
+          DOI: <a href="https://doi.org/10.5281/zenodo.24950324" class="mono"><span data-fact="doi">10.5281/zenodo.24950324</span></a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <nav aria-label="Footer">
+          <ul class="footer-nav">
+            <li><a href="/findings/">Findings</a></li>
+            <li><a href="/explorer/">Explorer</a></li>
+            <li><a href="/limitations/">Limitations</a></li>
+            <li><a href="/method/">Method</a></li>
+            <li><a href="/data/">Data &amp; Cite</a></li>
+            <li><a href="/perspective/">Author's Perspective</a></li>
+            <li><a href="https://github.com/CambrianMinds/curiosity-sol-3556-metrology">GitHub Archive</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle">
+          <span class="theme-opt-dark">Switch to dark theme</span>
+          <span class="theme-opt-light">Switch to light theme</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.35a09d93.js" defer></script>
+  <script src="/assets/explorer.90a3af5e.js" defer></script>
+</body>
+</html>

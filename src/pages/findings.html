@@ -1,0 +1,155 @@
+<p class="kicker">Quantitative Measurement Record · v<span data-fact="version"></span></p>
+<h1>Findings: Image Metrology &amp; 3D Forward Modeling</h1>
+<p class="lead">
+  All measurements below are computed directly from NASA/JPL-Caltech/MSSS calibrated PDS Mastcam RDR product
+  <code>3556MR1025170721700585C00_DRXX</code> (acquired 7 August 2022, Sol 3556) and corroborated in two
+  independent Mastcam-34 left-camera stereo frames.
+</p>
+
+<h2>1. Observation, Scale &amp; Boundary Geometry</h2>
+<p>
+  At the nominal focus distance of <strong><span data-fact="range_m"></span> m</strong> (corroborated by two
+  Mastcam-34 stereo frames at <strong><span data-fact="stereo_range_1_m"></span> m</strong> and
+  <strong><span data-fact="stereo_range_2_m"></span> m</strong>, and Mastcam-100's 74 µrad/px angular scale),
+  one native pixel equals <strong><span data-fact="scale_mm_px"></span> mm</strong> (local CAHVOR ray scale 0.294 mm/px).
+  Over a projected span of <strong><span data-fact="dorsal_span_mm"></span> mm</strong>, the upper longitudinal boundary
+  (C, 26 stations) deviates from a straight line by <strong><span data-fact="dorsal_rms_px"></span> px
+  (<span data-fact="dorsal_rms_mm"></span> mm)</strong> RMS at <strong><span data-fact="dorsal_theta_deg"></span>°</strong>,
+  invariant across individual R/G/B bands, CAHV-linearized <code>DRLX</code>, and <code>erf</code> vs. gradient-peak edge detectors.
+</p>
+
+<figure class="paper-figure">
+  <img src="/img/fig-object-map.webp" width="1086" height="420" loading="lazy" alt="Archived native-pixel crop (left) alongside the 111 measured boundary stations A, B, C, and D plotted in native DRXX coordinates (right).">
+  <figcaption>
+    <strong>Figure 1 (Primary Report).</strong> Archived display crop (left) and measured boundary families (right):
+    A (near arc, 35 stations), B (far arc, 24 stations), C (upper longitudinal boundary, 26 stations), and D (lower
+    brightness/soil transition, 26 stations, excluded from the cylinder model).
+  </figcaption>
+</figure>
+
+<h3>Competing-Shape Falsification on the Near Arc (A)</h3>
+<p>
+  Locking an ellipse's minor axis to the independently measured upper-edge angle (<span data-fact="dorsal_theta_deg"></span>°)
+  fits all 35 sunlit near-arc stations to <strong><span data-fact="near_rms_px"></span> px (<span data-fact="near_rms_mm"></span> mm)</strong>
+  RMS with projected diameters of <strong><span data-fact="near_major_mm"></span> × <span data-fact="near_minor_mm"></span> mm</strong>
+  (<code>b/a = <span data-fact="near_b_over_a"></span></code>). Polygonal rock facets, circles, and parabolas are
+  decisively rejected on the identical 35 coordinates.
+</p>
+{{TABLE_CONIC}}
+
+<h3>Six-Parameter Joint Cylinder Model (M1) &amp; Out-of-Sample Prediction</h3>
+<p>
+  A strict six-parameter cylindrical projection—requiring equal ellipses at both ends, a shared axis, and a common
+  upper tangent—fits all <strong><span data-fact="joint_n"></span> stations (A + B + C)</strong> simultaneously to
+  <strong><span data-fact="joint_rms_px"></span> px (<span data-fact="joint_rms_mm"></span> mm)</strong> RMS at
+  <strong><span data-fact="joint_theta_deg"></span>°</strong>. Holding the near ellipse's exact size and angle fixed
+  and fitting only its (x, y) translation to 6 evenly spaced far-arc anchors predicts the 18 withheld far-arc stations
+  to <strong><span data-fact="six_anchor_rms_px"></span> px (<span data-fact="six_anchor_rms_mm"></span> mm,
+  <span data-fact="six_anchor_pct_diam"></span>% of diameter)</strong> RMS (max <span data-fact="six_anchor_max_mm"></span> mm).
+  A stricter 5-fold spatially guarded block holdout (excluding 2 buffer stations on each side of every test block)
+  predicts all 24 far-arc stations out-of-sample to <strong><span data-fact="guarded_rear_rms_px"></span> px
+  (<span data-fact="guarded_rear_rms_mm"></span> mm, <span data-fact="guarded_rear_pct_diam"></span>% of diameter)</strong> RMS.
+</p>
+
+<figure class="paper-figure">
+  <img src="/img/fig-joint.webp" width="1014" height="404" loading="lazy" alt="Six-parameter joint cylindrical model showing equal dashed near and far ellipses, common upper tangent line, and shared centre-to-centre axis overlaid on stations A, B, and C.">
+  <figcaption>
+    <strong>Figure 2 (Primary Report).</strong> Strict 6-parameter joint cylindrical fit across all 85 stations (A, B, and C).
+  </figcaption>
+</figure>
+
+{{TABLE_PRED}}
+
+<figure class="paper-figure">
+  <img src="/img/fig-transfer.webp" width="1086" height="373" loading="lazy" alt="Far-arc prediction using the frozen near ellipse positioned by six anchor stations (left) and signed orthogonal residuals for all 18 withheld far-arc stations (right).">
+  <figcaption>
+    <strong>Figure 3 (Primary Report).</strong> Out-of-sample 6-anchor far-arc curvature transfer (left) and signed deviations
+    across the 18 withheld stations (right). Note that the weakest cross-feature stress test—withholding the entire upper
+    boundary C—is reported openly in the table above (<span data-fact="dorsal_withheld_rms_px"></span> px RMS).
+  </figcaption>
+</figure>
+
+<h2>2. Physics-Based 3D Photometric Forward Modeling</h2>
+<p>
+  Using exact Gennery CAHVOR rays, the Sol 3556 solar vector, analytic secondary shadow rays, Martian reflectance laws,
+  regolith burial, and Mastcam-100 PSF convolution, ten competing 3D scene models were fitted directly to all
+  <strong><span data-fact="fm_n_px"></span> valid all-band DRXX pixels</strong> (excluding 7 deterministic background
+  pebble circles and 4 PDS <code>DN = 0</code> pixels). Rotational solids with dusty Lommel–Seeliger reflectance
+  reproduce the radiance field to <strong><span data-fact="fm_rms_range"></span> W m⁻² sr⁻¹ nm⁻¹</strong>
+  (<code>χ²_red = <span data-fact="fm_chi2_range"></span></code>) and reject a smooth triaxial ellipsoid control by
+  <strong>ΔAIC = <span data-fact="fm_ellipsoid_daic"></span></strong> (PSF-correlation-adjusted
+  <strong>ΔAIC_eff = <span data-fact="fm_ellipsoid_daic_eff"></span></strong> at <code>N_eff = <span data-fact="fm_n_eff"></span></code>).
+</p>
+
+{{TABLE_FM}}
+
+<figure class="paper-figure">
+  <img src="/img/fig-model-selection.webp" width="1101" height="507" loading="lazy" alt="Horizontal bar charts comparing pixel radiance RMS against the 0.00778 background soil noise floor and Delta AIC ranking across all ten 3D forward models.">
+  <figcaption>
+    <strong>Figure 4 (Forward-Model Report).</strong> DRXX radiance RMS relative to the measured background soil noise floor
+    (left) and ΔAIC ranking (right) across all ten 3D models.
+  </figcaption>
+</figure>
+
+<figure class="paper-figure">
+  <img src="/img/fig-radiance-comparison.webp" width="901" height="1115" loading="lazy" alt="Six-row comparison of observed calibrated DRXX radiance, 6x6 supersampled PSF-convolved 3D forward renders, and signed radiance residuals inside the 3,828-pixel ROI contour.">
+  <figcaption>
+    <strong>Figure 5 (Forward-Model Report).</strong> Observed DRXX radiance (left), 6×6 supersampled forward renders (centre),
+    and signed residuals inside the <span data-fact="fm_n_px"></span>-pixel ROI contour (right) for six representative models.
+  </figcaption>
+</figure>
+
+<h3>Closed-Loop Boundary Re-Extraction (Cylinder vs. Frustum Trade-Off)</h3>
+<p>
+  Running threshold-free boundary extractors identically on the observed crop and synthetic renders clarifies why
+  flat-soil frustums achieve lower raw pixel RMS while constant-diameter cylinders better match far-arc curvature
+  (<strong><span data-fact="cl_cyl_b_rms"></span> px</strong> vs. <strong><span data-fact="cl_fru_flat_b_rms"></span>–<span data-fact="cl_fru_berm_b_rms"></span> px</strong>
+  for frustums and <strong><span data-fact="cl_ell_b_rms"></span> px</strong> for the ellipsoid) and the empirically
+  registered 85 DN cast shadow (0.63–0.79 px vs. 0.87–0.91 px).
+</p>
+{{TABLE_CL}}
+
+<h2>3. Joint 3-Band RGB Spectroscopy &amp; Stereo Verification</h2>
+<p>
+  Jointly fitting calibrated Red (640 nm), Green (554 nm), and Blue (495 nm) bands across
+  <strong><span data-fact="rgb_n_total"></span> valid pixel-band values</strong> rejects a shared object/soil color
+  model across every tested 3D geometry by <strong>ΔAIC = <span data-fact="rgb_daic_range"></span></strong>
+  (Bayer+PSF-adjusted <strong>ΔAIC_eff = <span data-fact="rgb_daic_eff_range"></span></strong>). While calibrated
+  radiance ratios are <code>R/B = <span data-fact="rgb_obj_rb_range"></span></code> (object) vs.
+  <code><span data-fact="rgb_soil_rb_range"></span></code> (soil), solar flux cancels in the relative reflectance ratio
+  <code>Obj/Soil ≈ [0.864, 1.000, 1.068]</code> (~19% less red than surrounding ferric regolith).
+</p>
+{{TABLE_RGB}}
+
+<figure class="paper-figure">
+  <img src="/img/fig-rgb-spectral.webp" width="1101" height="658" loading="lazy" alt="Joint three-band DRXX RGB renders, normalized object versus Martian regolith spectra, per-band signed residuals, and recovered Martian skylight chromaticity.">
+  <figcaption>
+    <strong>Figure 6 (Forward-Model Report).</strong> Three-band DRXX RGB renders, relative radiance-factor spectra,
+    per-band signed residuals, and blindly recovered red-dominated Martian skylight chromaticity.
+  </figcaption>
+</figure>
+
+<p>
+  Projecting the right-camera 3D models directly into both independent Mastcam-34 left-camera stereo frames with zero
+  shape or radiance-factor refitting yields boresight-aligned pixel correlations of
+  <strong>r = <span data-fact="stereo_r_range"></span></strong> across all four rotational solids—all converging on
+  the identical sub-pixel M100-to-M34 boresight offset—compared to <strong>r = <span data-fact="stereo_ell_r_range"></span></strong>
+  for the ellipsoid control.
+</p>
+{{TABLE_STEREO}}
+
+<figure class="paper-figure">
+  <img src="/img/fig-stereo-projection.webp" width="1101" height="579" loading="lazy" alt="Boresight-aligned zero-shape-refit forward projections of right-camera 3D models into both Mastcam-34 left-camera stereo frames.">
+  <figcaption>
+    <strong>Figure 7 (Forward-Model Report).</strong> Boresight-aligned forward projections into Mastcam-34 frames
+    <code>3556ML1025170721006376C00</code> (top) and <code>3556ML1025170731006377C00</code> (bottom).
+  </figcaption>
+</figure>
+
+<div class="callout">
+  <p>
+    <strong>Next steps:</strong> Read the explicit <a href="/limitations/">Limitations &amp; Epistemic Scope</a>,
+    inspect the stations yourself in the <a href="/explorer/">Interactive Explorer</a>, or read the author's separate,
+    non-technical opinion essay on the <a href="/perspective/">Author's Perspective</a> page.
+  </p>
+</div>

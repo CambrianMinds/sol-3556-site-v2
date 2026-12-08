@@ -1,0 +1,11 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local Netlify state (keep netlify.toml tracked)
+.netlify/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
